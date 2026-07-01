@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz Haqimizda – NITRO Academy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS O'ZGARUVCHILARI */
+        :root[data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-header: rgba(15, 23, 42, 0.8);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --primary: #6b46ff;
+            --secondary: #4f46e5;
+            --accent: #00f2fe;
+            --orb-opacity: 0.12;
+        }
+
+        :root[data-theme="light"] {
+            --bg-main: #f5f5f7;
+            --bg-header: rgba(255, 255, 255, 0.8);
+            --text-primary: #222222;
+            --text-secondary: #555555;
+            --card-bg: #ffffff;
+            --card-border: rgba(0, 0, 0, 0.06);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --primary: #6b46ff;
+            --secondary: #4f46e5;
+            --accent: #4f46e5;
+            --orb-opacity: 0.05;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, sans-serif;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* HEADER STRUKTURASI (Standartlashtirilgan) */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+
+        .logo { display: flex; align-items: center; gap: 15px; }
+        .logo-box {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: linear-gradient(135deg,#6b46ff,#4f46e5);
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-size: 20px; font-weight: 700;
+            box-shadow: 0 10px 25px rgba(79,70,229,.4);
+        }
+        .logo h2 {
+            font-size: 28px;
+            background: linear-gradient(135deg,#6b46ff,#00f2fe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        nav { display: flex; align-items: center; }
+        nav a {
+            text-decoration: none; margin-left: 25px; font-weight: 500;
+            color: var(--text-secondary); position: relative; padding: 5px 0;
+        }
+        nav a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 2px; background: linear-gradient(90deg, #6b46ff, #00f2fe); transition: .3s;
+        }
+        nav a:hover, nav a.active { color: #00f2fe; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+
+        .theme-switch {
+            background: none; border: 2px solid var(--card-border); color: var(--text-primary);
+            padding: 8px 12px; border-radius: 20px; cursor: pointer; margin-left: 25px;
+            font-size: 16px; display: flex; align-items: center; justify-content: center;
+        }
+        .theme-switch:hover { background: linear-gradient(135deg,#6b46ff,#00f2fe); border-color: transparent; }
+
+        /* Orqa fon effektlari */
+        .background-layer {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(2px 2px at 15% 25%, rgba(107, 70, 255, 0.2), transparent),
+                        radial-gradient(2px 2px at 45% 65%, rgba(79, 70, 229, 0.15), transparent);
+            background-size: 250px 250px; animation: stars 25s linear infinite;
+            pointer-events: none; z-index: -2;
+        }
+        @keyframes stars { 0% { transform: translateY(0); } 100% { transform: translateY(-250px); } }
+
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(90px);
+            opacity: var(--orb-opacity); pointer-events: none; z-index: -1;
+            animation: float 18s ease-in-out infinite;
+        }
+        .orb-1 { width: 450px; height: 450px; background: var(--primary); top: -150px; right: -100px; }
+        .orb-2 { width: 350px; height: 350px; background: var(--secondary); bottom: -100px; left: -100px; animation-delay: -6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -40px) scale(1.08); }
+        }
+
+        /* ASOSIY CONTAINER */
+        .page-content {
+            display: flex; justify-content: center; align-items: center;
+            padding: 60px 20px 50px; flex-direction: column;
+        }
+
+        .container {
+            max-width: 1000px; width: 100%; background: var(--card-bg);
+            backdrop-filter: blur(20px); border-radius: 32px; padding: 50px 40px;
+            box-shadow: 0 25px 60px var(--shadow-color); border: 1px solid var(--card-border);
+            position: relative; z-index: 1; animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-title-wrapper { text-align: center; margin-bottom: 45px; }
+        h1 {
+            font-size: 2.6rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--text-primary) 40%, var(--text-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+        }
+        .subhead { font-size: 1rem; color: var(--text-secondary); font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* Bloklar */
+        .section-block { margin-bottom: 45px; }
+        .section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+        .section-title::after { content: ''; flex: 1; height: 1px; background: var(--card-border); }
+        .about-box {
+            background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border);
+            padding: 28px; border-radius: 20px; line-height: 1.7; color: var(--text-secondary); font-size: 1.05rem;
+        }
+        .about-box strong { color: var(--text-primary); }
+
+        /* Jamoa */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .member-card {
+            background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border);
+            border-radius: 20px; padding: 24px; text-align: center; transition: all 0.3s ease;
+        }
+        .member-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 12px 30px var(--shadow-color); }
+        .avatar-wrapper {
+            width: 110px; height: 110px; margin: 0 auto 16px; border-radius: 50%;
+            padding: 3px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg-main); background: #1e293b; }
+        .member-name { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+        .member-role { font-size: 0.85rem; font-weight: 600; color: var(--primary); text-transform: uppercase; margin-bottom: 12px; }
+        .member-bio { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px; }
+
+        @media (max-width: 768px) {
+            nav { display: none; } /* Kichik ekranda headerni to'g'rilash (index.html kabi) */
+            .container { padding: 32px 20px; border-radius: 24px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-box"><a href="index.html" style="text-decoration: none; color: #e0e7ff;">N</a></div>
+            <h2>NITRO Academy</h2>
+        </div>
+        <nav>
+            <a href="index.html">Bosh sahifa</a>
+            <a href="Elbek_academy.html">Bepul Kurslar</a>
+            <a href="pullik-kurslaar.html">Pullik Kurslar</a>
+            <a href="About.html" class="active">About us</a>
+            <button class="theme-switch" id="theme-toggle" aria-label="Rejimni o'zgartirish">🌙</button>
+        </nav>
+    </header>
+
+    <div class="background-layer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="page-content">
+        <div class="container">
+            <div class="main-title-wrapper">
+                <h1>Biz Haqimizda</h1>
+                <div class="subhead">✦ NITRO Academy Jamoasi ✦</div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title">🏢 Akademiya Haqida</div>
+                <div class="about-box">
+                    <strong>NITRO Academy</strong> 20dan ortiq xalqaro til kurslarini taklif qiluvchi va IT sohasida yetakchi ta'lim platformasidir. Bizning maqsadimiz talabalarni zamonaviy texnologiyalar bilan tanishtirish, ularni professional darajada rivojlantirish va global ish bozorida raqobatbardosh qilishdir.
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title">💻 Loyiha Ijodkorlari</div>
+                <div class="team-grid">
+                    <div class="member-card">
+                        <div class="avatar-wrapper"><img src="https://via.placeholder.com/150" alt="Dasturchi" class="avatar"></div>
+                        <div class="member-name">Javohir Lutfullayev</div>
+                        <div class="member-role">Lead Developer</div>
+                        <div class="member-bio">Full-stack dasturchi hamda raqamli kontent vizualizatsiyasi bo'yicha mutaxassis.</div>
+                    </div>
+                    <div class="member-card">
+                        <div class="avatar-wrapper"><img src="https://via.placeholder.com/150" alt="Jamoa a'zosi" class="avatar"></div>
+                        <div class="member-name">Elbek Ortiqboyev</div>
+                        <div class="member-role">Founder / Mentor</div>
+                        <div class="member-bio">Akademiya asoschisi va bosh metodist. O'quv dasturlari sifati va strategik o'sish yo'nalishlarini boshqaradi.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // DAY / NIGHT REJIM TIZIMI
+    const themeToggle = document.getElementById('theme-toggle');
+    const rootElement = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    rootElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = rootElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        themeToggle.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+        rootElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+</script>
+
+</body>
+</html>

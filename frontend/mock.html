@@ -1,0 +1,1108 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYTRO Academy - Koreys Tili Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1628, #1a3a6b, #0a1628);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(2px 2px at 20% 30%, rgba(96, 165, 250, 0.3), transparent),
+                radial-gradient(2px 2px at 40% 70%, rgba(147, 197, 253, 0.2), transparent),
+                radial-gradient(2px 2px at 60% 20%, rgba(96, 165, 250, 0.3), transparent),
+                radial-gradient(2px 2px at 80% 80%, rgba(147, 197, 253, 0.2), transparent),
+                radial-gradient(2px 2px at 10% 90%, rgba(96, 165, 250, 0.2), transparent),
+                radial-gradient(2px 2px at 90% 10%, rgba(147, 197, 253, 0.3), transparent);
+            background-size: 200px 200px;
+            animation: stars 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes stars {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-200px);
+            }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #3b82f6;
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #60a5fa;
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: #93c5fd;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+            opacity: 0.08;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -30px) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .container {
+            max-width: 920px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 45px 40px;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header with decorative line */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+        }
+
+        h1 .highlight {
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #93c5fd;
+            font-size: 1rem;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        .flag-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.12);
+            padding: 4px 18px;
+            border-radius: 30px;
+            color: #60a5fa;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .flag-badge:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Progress section */
+        .progress-section {
+            margin: 25px 0 20px 0;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .question-counter {
+            color: #93c5fd;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-percent {
+            color: #60a5fa;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+            border-radius: 10px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Question card */
+        .question-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 35px 32px;
+            border: 1px solid rgba(59, 130, 246, 0.08);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 4px 14px;
+            border-radius: 20px;
+            color: #60a5fa;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .question-text {
+            color: #f3f4f6;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .korean-word {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #93c5fd, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .question-hint {
+            color: rgba(147, 197, 253, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+            padding: 10px 16px;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: 12px;
+            border-left: 3px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 16px 22px;
+            color: #e5e7eb;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            user-select: none;
+            position: relative;
+        }
+
+        .option:hover:not(.disabled) {
+            background: rgba(59, 130, 246, 0.06);
+            border-color: rgba(59, 130, 246, 0.25);
+            transform: translateX(6px) scale(1.01);
+            box-shadow: 0 4px 25px rgba(59, 130, 246, 0.08);
+        }
+
+        .option:active:not(.disabled) {
+            transform: scale(0.98);
+        }
+
+        .option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            font-weight: 700;
+            color: #60a5fa;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .option:hover:not(.disabled) .letter {
+            background: rgba(59, 130, 246, 0.2);
+            transform: scale(1.05);
+        }
+
+        .option .option-text {
+            flex: 1;
+        }
+
+        .option .check-mark {
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .option.correct {
+            border-color: #34d399;
+            background: rgba(52, 211, 153, 0.08);
+            box-shadow: 0 0 40px rgba(52, 211, 153, 0.05);
+        }
+
+        .option.correct .letter {
+            background: #34d399;
+            color: #fff;
+        }
+
+        .option.correct .check-mark {
+            opacity: 1;
+            color: #34d399;
+        }
+
+        .option.wrong {
+            border-color: #f87171;
+            background: rgba(248, 113, 113, 0.08);
+            box-shadow: 0 0 40px rgba(248, 113, 113, 0.05);
+        }
+
+        .option.wrong .letter {
+            background: #f87171;
+            color: #fff;
+        }
+
+        .option.wrong .check-mark {
+            opacity: 1;
+            color: #f87171;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .option.disabled:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 34px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e5e7eb;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 25px rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn-primary:hover:not(:disabled)::after {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            box-shadow: 0 8px 35px rgba(59, 130, 246, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 25px rgba(52, 211, 153, 0.3);
+        }
+
+        .btn-success:hover:not(:disabled) {
+            box-shadow: 0 8px 35px rgba(52, 211, 153, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn-success::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn-success:hover:not(:disabled)::after {
+            transform: translateX(100%);
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Result box */
+        .result-box {
+            margin-top: 25px;
+            padding: 35px 30px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .result-box .score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .result-box .score-text {
+            color: #e5e7eb;
+            font-size: 1.2rem;
+            margin-top: 8px;
+        }
+
+        .result-box .details {
+            color: #9ca3af;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        .result-box .korean-encourage {
+            margin-top: 15px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #93c5fd;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-item .number.correct {
+            color: #34d399;
+        }
+
+        .stat-item .number.wrong {
+            color: #f87171;
+        }
+
+        .stat-item .label {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .restart-btn {
+            margin-top: 20px;
+            padding: 14px 48px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 25px rgba(59, 130, 246, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        }
+
+        .restart-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 28px 20px;
+                border-radius: 28px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .korean-word {
+                font-size: 1.3rem;
+            }
+
+            .option {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+
+            .option .letter {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+
+            .btn {
+                padding: 10px 24px;
+                font-size: 0.9rem;
+            }
+
+            .question-card {
+                padding: 24px 18px;
+            }
+
+            .result-stats {
+                gap: 20px;
+            }
+
+            .result-box .score {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 14px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1rem;
+            }
+
+            .korean-word {
+                font-size: 1.1rem;
+            }
+
+            .option {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+                gap: 12px;
+            }
+
+            .option .letter {
+                width: 26px;
+                height: 26px;
+                font-size: 0.7rem;
+            }
+
+            .btn {
+                padding: 8px 18px;
+                font-size: 0.8rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-buttons > div {
+                display: flex;
+                gap: 10px;
+            }
+
+            .nav-buttons > div .btn {
+                flex: 1;
+            }
+
+            .result-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🇰🇷 <span class="highlight">NYTRO Academy</span></h1>
+            <p class="subtitle">✦ Koreys Tilini O‘rganamiz ✦</p>
+            <span class="flag-badge">🇰🇷 한국어</span>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-top">
+                <span class="question-counter" id="questionCounter">1 / 15</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Question -->
+        <div class="question-card" id="questionCard">
+            <div class="question-number" id="questionNumber">Savol 1</div>
+            <div class="question-text" id="questionText">Savol yuklanmoqda...</div>
+            <div class="question-hint" id="questionHint">💡 Koreyscha so'zning ma'nosini toping</div>
+            <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn" disabled>◀ Oldingi</button>
+            <div>
+                <button class="btn btn-primary" id="nextBtn">Keyingi ▶</button>
+                <button class="btn btn-success" id="finishBtn" style="display:none;">✅ Yakunlash</button>
+            </div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-box" id="resultBox">
+            <span class="result-icon" id="resultIcon">🏆</span>
+            <div class="score" id="scoreDisplay">0%</div>
+            <div class="score-text" id="scoreText">Natijangiz</div>
+            <div class="details" id="scoreDetails">15 tadan 0 tasi to'g'ri</div>
+            <div class="korean-encourage" id="koreanEncourage">🇰🇷 화이팅!</div>
+            <div class="result-stats">
+                <div class="stat-item">
+                    <div class="number correct" id="correctCount">0</div>
+                    <div class="label">✅ To'g'ri</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number wrong" id="wrongCount">0</div>
+                    <div class="label">❌ Noto'g'ri</div>
+                </div>
+            </div>
+            <button class="restart-btn" onclick="restartTest()">🔄 Qayta boshlash</button>
+        </div>
+    </div>
+
+    <script>
+        // ============ KOREYS TILI SAVOLLARI ============
+        const questions = [{
+            question: '"안녕하세요" so\'zi nimani anglatadi?',
+            hint: '💡 Koreys tilida salomlashish',
+            options: ['Salom', 'Rahmat', 'Xayr', 'Kechirasiz'],
+            correct: 0
+        }, {
+            question: '"감사합니다" so\'zi nimani anglatadi?',
+            hint: '💡 Minnatdorlik bildirish',
+            options: ['Kechirasiz', 'Rahmat', 'Salom', 'Xayr'],
+            correct: 1
+        }, {
+            question: '"사랑" so\'zi nimani anglatadi?',
+            hint: '💡 Eng kuchli his-tuyg\'u',
+            options: ['Do\'stlik', 'Muhabbat', 'G\'amxo\'rlik', 'Mehr'],
+            correct: 1
+        }, {
+            question: '"가족" so\'zi nimani anglatadi?',
+            hint: '💡 Bir uyda yashovchilar',
+            options: ['Do\'stlar', 'Oila', 'Qo\'shnilar', 'Hamkasblar'],
+            correct: 1
+        }, {
+            question: '"물" so\'zi nimani anglatadi?',
+            hint: '💡 Chanqoqni bosadigan narsa',
+            options: ['Suv', 'Choy', 'Qahva', 'Sut'],
+            correct: 0
+        }, {
+            question: '"밥" so\'zi nimani anglatadi?',
+            hint: '💡 Kundalik ovqat',
+            options: ['Non', 'Guruch', 'Makaroni', 'Salat'],
+            correct: 1
+        }, {
+            question: '"친구" so\'zi nimani anglatadi?',
+            hint: '💡 Yaqin odam',
+            options: ['Do\'st', 'Ota-ona', 'Aka-uka', 'Qo\'shni'],
+            correct: 0
+        }, {
+            question: '"학교" so\'zi nimani anglatadi?',
+            hint: '💡 O\'quv dargohi',
+            options: ['Universitet', 'Maktab', 'Kollej', 'Kurs'],
+            correct: 1
+        }, {
+            question: '"선생님" so\'zi nimani anglatadi?',
+            hint: '💡 Bilim beruvchi shaxs',
+            options: ['O\'qituvchi', 'Shifokor', 'Muhandis', 'Advokat'],
+            correct: 0
+        }, {
+            question: '"고양이" so\'zi nimani anglatadi?',
+            hint: '💡 Uy hayvoni',
+            options: ['It', 'Mushuk', 'Qush', 'Baliq'],
+            correct: 1
+        }, {
+            question: '"꽃" so\'zi nimani anglatadi?',
+            hint: '💡 Tabiatning go\'zalligi',
+            options: ['Daraxt', 'Gul', 'O\'t', 'Meva'],
+            correct: 1
+        }, {
+            question: '"하늘" so\'zi nimani anglatadi?',
+            hint: '💡 Yuqorida ko\'rinadigan narsa',
+            options: ['Yer', 'Osmon', 'Quyosh', 'Oy'],
+            correct: 1
+        }, {
+            question: '"달" so\'zi nimani anglatadi?',
+            hint: '💡 Kechasi porlaydi',
+            options: ['Oy', 'Yulduz', 'Quyosh', 'Bulut'],
+            correct: 0
+        }, {
+            question: '"사과" so\'zi nimani anglatadi?',
+            hint: '💡 Qizil yoki yashil meva',
+            options: ['Olma', 'Nok', 'Uzum', 'Banan'],
+            correct: 0
+        }, {
+            question: '"행복" so\'zi nimani anglatadi?',
+            hint: '💡 Har bir inson orzusi',
+            options: ['Baxt', 'Boylik', 'Salomatlik', 'Muvaffaqiyat'],
+            correct: 0
+        }];
+
+        // ============ STATE ============
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let isAnswered = new Array(questions.length).fill(false);
+        let testFinished = false;
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        // DOM elementlari
+        const questionText = document.getElementById('questionText');
+        const questionNumber = document.getElementById('questionNumber');
+        const questionHint = document.getElementById('questionHint');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const finishBtn = document.getElementById('finishBtn');
+        const resultBox = document.getElementById('resultBox');
+        const resultIcon = document.getElementById('resultIcon');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const scoreText = document.getElementById('scoreText');
+        const scoreDetails = document.getElementById('scoreDetails');
+        const koreanEncourage = document.getElementById('koreanEncourage');
+        const correctCountEl = document.getElementById('correctCount');
+        const wrongCountEl = document.getElementById('wrongCount');
+
+        // ============ FUNKSIYALAR ============
+        function renderQuestion(index) {
+            const q = questions[index];
+            questionNumber.textContent = `Savol ${index + 1}`;
+            questionText.innerHTML = `"<span class="korean-word">${q.question.split('"')[1]}</span>" so'zi nimani anglatadi?`;
+            questionHint.textContent = q.hint;
+
+            // Variantlarni chiqarish
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                if (testFinished || isAnswered[index]) div.classList.add('disabled');
+
+                if (isAnswered[index]) {
+                    if (i === q.correct) div.classList.add('correct');
+                    if (userAnswers[index] === i && i !== q.correct) div.classList.add('wrong');
+                    if (userAnswers[index] === i && i === q.correct) div.classList.add('correct');
+                }
+
+                div.innerHTML = `
+                    <span class="letter">${letters[i]}</span>
+                    <span class="option-text">${opt}</span>
+                    <span class="check-mark">${isAnswered[index] && i === q.correct ? '✓' : ''}</span>
+                `;
+                div.dataset.index = i;
+
+                if (!testFinished && !isAnswered[index]) {
+                    div.addEventListener('click', () => selectOption(index, i));
+                }
+
+                optionsContainer.appendChild(div);
+            });
+
+            // Counter va progress
+            const progress = ((index + 1) / questions.length) * 100;
+            questionCounter.textContent = `${index + 1} / ${questions.length}`;
+            progressFill.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+
+            // Tugmalar holati
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === questions.length - 1;
+
+            if (index === questions.length - 1) {
+                nextBtn.style.display = 'none';
+                finishBtn.style.display = 'inline-block';
+                const allAnswered = userAnswers.every(a => a !== null);
+                finishBtn.disabled = !allAnswered;
+            } else {
+                nextBtn.style.display = 'inline-block';
+                finishBtn.style.display = 'none';
+            }
+        }
+
+        function selectOption(qIndex, optIndex) {
+            if (testFinished) return;
+            if (isAnswered[qIndex]) return;
+
+            userAnswers[qIndex] = optIndex;
+            isAnswered[qIndex] = true;
+
+            const q = questions[qIndex];
+            const options = optionsContainer.querySelectorAll('.option');
+            options.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.correct) {
+                    el.classList.add('correct');
+                    el.querySelector('.check-mark').textContent = '✓';
+                }
+                if (i === optIndex && i !== q.correct) {
+                    el.classList.add('wrong');
+                }
+                if (i === optIndex && i === q.correct) {
+                    el.classList.add('correct');
+                }
+            });
+
+            const allAnswered = userAnswers.every(a => a !== null);
+            if (allAnswered) {
+                finishBtn.disabled = false;
+            }
+
+            if (currentIndex < questions.length - 1) {
+                setTimeout(() => {
+                    currentIndex++;
+                    renderQuestion(currentIndex);
+                }, 500);
+            }
+        }
+
+        function goToPrev() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        }
+
+        function goToNext() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        }
+
+        function finishTest() {
+            const unanswered = userAnswers.some(a => a === null);
+            if (unanswered) {
+                alert('Iltimos, barcha savollarga javob bering!');
+                return;
+            }
+
+            testFinished = true;
+            let correctCount = 0;
+            questions.forEach((q, i) => {
+                if (userAnswers[i] === q.correct) correctCount++;
+            });
+
+            const wrongCount = questions.length - correctCount;
+            const percent = Math.round((correctCount / questions.length) * 100);
+
+            resultBox.classList.add('show');
+            scoreDisplay.textContent = `${percent}%`;
+            correctCountEl.textContent = correctCount;
+            wrongCountEl.textContent = wrongCount;
+
+            let icon = '🏆';
+            let encourageText = '';
+            if (percent >= 80) {
+                icon = '🌟';
+                encourageText = '🇰🇷 대단해요! (Ajoyib!)';
+                scoreText.textContent = '✅ Tabriklaymiz! Koreys tilini yaxshi bilasiz!';
+            } else if (percent >= 60) {
+                icon = '👏';
+                encourageText = '🇰🇷 잘했어요! (Yaxshi!)';
+                scoreText.textContent = '👍 Yaxshi natija! Davom eting!';
+            } else if (percent >= 40) {
+                icon = '📚';
+                encourageText = '🇰🇷 괜찮아요! (Yaxshi emas, lekin...)';
+                scoreText.textContent = '📚 Ko\'proq mashq qiling! Yana urinib ko\'ring!';
+            } else {
+                icon = '💪';
+                encourageText = '🇰🇷 다시 해보세요! (Qayta urining!)';
+                scoreText.textContent = '💪 Tushkunlikka tushmang! Qayta boshlang!';
+            }
+
+            resultIcon.textContent = icon;
+            koreanEncourage.textContent = encourageText;
+            scoreDetails.textContent = `${questions.length} tadan ${correctCount} tasi to'g'ri`;
+
+            document.querySelectorAll('.option').forEach(el => el.classList.add('disabled'));
+
+            finishBtn.disabled = true;
+            nextBtn.disabled = true;
+            prevBtn.disabled = true;
+        }
+
+        function restartTest() {
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            isAnswered = new Array(questions.length).fill(false);
+            testFinished = false;
+
+            resultBox.classList.remove('show');
+            finishBtn.disabled = true;
+            nextBtn.style.display = 'inline-block';
+            finishBtn.style.display = 'none';
+
+            renderQuestion(0);
+        }
+
+        // ============ EVENT LISTENERLAR ============
+        prevBtn.addEventListener('click', goToPrev);
+        nextBtn.addEventListener('click', goToNext);
+        finishBtn.addEventListener('click', finishTest);
+
+        // ============ BOSHLASH ============
+        renderQuestion(0);
+    </script>
+
+</body>
+</html>

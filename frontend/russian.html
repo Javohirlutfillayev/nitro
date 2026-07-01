@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rus Tili - Muhandislik | NITRO ACADEMY</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+/* CSS O'ZGARUVCHILARI (ASOSIY DIZAYN) */
+:root[data-theme="dark"] {
+    --bg-main: #0f172a;
+    --bg-header: rgba(15, 23, 42, 0.8);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --input-bg: rgba(30, 41, 59, 0.5);
+    --footer-bg: #020617;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --primary: #6b46ff;
+    --secondary: #4f46e5;
+    --accent: #00f2fe;
+}
+
+:root[data-theme="light"] {
+    --bg-main: #f8fafc;
+    --bg-header: rgba(255, 255, 255, 0.8);
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(0, 0, 0, 0.05);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --footer-bg: #0f172a;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --primary: #6b46ff;
+    --secondary: #4f46e5;
+    --accent: #4f46e5;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body{
+    background: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x:hidden;
+}
+
+/* HEADER (BOSHQA SAHIFALAR BILAN BIR XIL) */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background: var(--bg-header);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow: 0 5px 20px var(--shadow-color);
+}
+
+.logo{ display:flex; align-items:center; gap:12px; }
+.logo-box{
+    width:50px; height:50px; border-radius:12px;
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    display:flex; justify-content:center; align-items:center;
+    color:#fff; font-size:24px; font-weight:700;
+}
+.logo h2{
+    font-size:28px;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+nav{ display:flex; align-items: center; gap:20px; }
+nav a{ text-decoration:none; color: var(--text-secondary); font-weight:600; position: relative; padding: 5px 0; }
+nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: .3s; }
+nav a:hover{ color: var(--accent); }
+nav a:hover::after { width: 100%; }
+
+.theme-switch {
+    background: none; border: 2px solid var(--card-border); color: var(--text-primary);
+    padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 16px;
+}
+.theme-switch:hover { background: linear-gradient(135deg, var(--primary), var(--accent)); border-color: transparent; }
+
+/* CONTAINER & SECTIONS */
+.container {
+    max-width: 900px; margin: 40px auto; padding: 40px;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 24px; box-shadow: 0 15px 35px var(--shadow-color);
+}
+
+.title-header { text-align: center; margin-bottom: 30px; }
+.title-header h1 { font-size: 32px; color: var(--text-primary); margin-bottom: 10px; }
+.title-header span { color: var(--accent); font-weight: 700; }
+
+/* VIDEO PLACEHOLDER */
+.video-placeholder {
+    width: 100%; height: 450px; background: #000; border-radius: 16px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    color: white; border: 2px dashed var(--primary); margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; overflow: hidden;
+}
+.video-placeholder .play-btn {
+    width: 70px; height: 70px; background: var(--primary); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center; font-size: 30px;
+    cursor: pointer; margin-bottom: 15px; transition: 0.3s;
+}
+.video-placeholder .play-btn:hover { transform: scale(1.1); background: var(--secondary); }
+
+/* INTERACTIVE BUTTONS */
+button.btn {
+    padding: 12px 24px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; cursor: pointer; font-weight: 600; font-size: 16px; transition: 0.3s; margin-top: 10px;
+}
+button.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(107,70,255,.4); }
+
+.hidden { display: none !important; }
+
+/* QUIZ STYLES */
+.quiz-section h2 { margin-bottom: 20px; color: var(--text-primary); }
+.quiz-box { text-align: left; margin: 20px 0; }
+.quiz-box p { font-weight: 600; margin-top: 20px; font-size: 18px; color: var(--accent); }
+.quiz-box label {
+    display: flex; align-items: center; gap: 12px; padding: 15px;
+    background: var(--input-bg); border: 1px solid var(--card-border); margin: 10px 0;
+    border-radius: 10px; cursor: pointer; font-size: 16px; transition: 0.2s;
+}
+.quiz-box label:hover { background: rgba(107,70,255,0.1); border-color: var(--primary); }
+
+footer{
+    background: var(--footer-bg); color: var(--text-secondary);
+    text-align:center; padding:30px 20px; border-top: 1px solid var(--card-border); margin-top: 50px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-box"><a href="index.html" style="text-decoration: none; color: #fff;">N</a></div>
+        <h2>NITRO Academy</h2>
+    </div>
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="Elbek_academy.html">Bepul Kurslar</a>
+        <a href="pullik-kurslaar.html">Pullik Kurslar</a>
+        <button class="theme-switch" id="theme-toggle" aria-label="Rejimni o'zgartirish">🌙</button>
+    </nav>
+</header>
+
+<div class="container" data-aos="fade-up">
+    <div id="lesson-screen">
+        <div class="title-header">
+            <h1>🇷🇺 Rus Tili — <span>Muhandislik Yo'nalishi</span></h1>
+            <p>1-Dars: Asosiy muhandislik atamalari va chizmachilik leksikasi</p>
+        </div>
+
+        <div class="video-placeholder">
+            <div class="play-btn">▶</div>
+            <p style="font-size: 18px;">Videodarslik shu yerda joylashadi</p>
+            <p style="font-size: 14px; color: #aaa; margin-top: 5px;">(Muhandislik atamalari, dvigatel qismlari, chizmalar)</p>
+        </div>
+
+        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
+            Muhandislik sohasida rus tilini bilish MDH davlatlarida ishlash va texnik hujjatlarni o'qish uchun juda muhim. Ushbu darsda biz "Чертёж" (chizma), "Двигатель" (dvigatel) va boshqa muhim atamalarni o'rganamiz.
+        </p>
+
+        <button class="btn" onclick="startMockExam()">Mock Imtihonni Boshlash 📝</button>
+    </div>
+
+    <div id="exam-screen" class="hidden quiz-section">
+        <div class="title-header">
+            <h1>Mock Imtihon: <span>Muhandislik Leksikasi</span></h1>
+            <p>O'tilgan darslar asosida bilimlaringizni sinab ko'ring.</p>
+        </div>
+        <div id="quiz" class="quiz-box"></div>
+        <button class="btn" onclick="submitExam()">Natijani Tekshirish ✅</button>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <div class="title-header">
+            <h1>Sizning Natijangiz 🏆</h1>
+        </div>
+        <p id="score-text" style="font-size: 24px; font-weight: bold; text-align: center; margin: 20px 0; color: var(--primary);"></p>
+        <div style="text-align: center;">
+            <button class="btn" onclick="location.reload()">Darsga Qaytish ↩️</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 NITRO ACADEMY | Rus tili - Muhandislik bo'limi
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: false, mirror: true });
+
+    // THEME TOGGLE (Dark/Light)
+    const themeToggle = document.getElementById('theme-toggle');
+    const rootElement = document.documentElement;
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    rootElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = rootElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        themeToggle.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+        rootElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+
+    // MOCK EXAM SYSTEM
+    let score = 0;
+    const questions = [
+        { q: "\"Чертёж\" so'zining ma'nosi nima?", a: ["Chizma", "Uskuna", "Qurilish", "Loyihachi"], c: 0 },
+        { q: "\"Двигатель\" so'zi o'zbek tiliga qanday tarjima qilinadi?", a: ["G'ildirak", "Tormoz", "Dvigatel (Motor)", "Rul"], c: 2 },
+        { q: "\"Оборудование\" atamasi nimani anglatadi?", a: ["Bino", "Uskuna (Jihoz)", "Xodimlar", "Xavfsizlik"], c: 1 },
+        { q: "\"Строительство\" so'zining to'g'ri tarjimasini toping.", a: ["Menejment", "Arxitektura", "Qurilish", "Texnologiya"], c: 2 },
+        { q: "Texnik xavfsizlik rus tilida qanday aytiladi?", a: ["Технический осмотр", "Техника безопасности", "Инженерный план", "Рабочий процесс"], c: 1 }
+    ];
+
+    function showScreen(id) {
+        document.getElementById("lesson-screen").classList.add("hidden");
+        document.getElementById("exam-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById(id).classList.remove("hidden");
+    }
+
+    function startMockExam() {
+        showScreen("exam-screen");
+        let html = "";
+        questions.forEach((q, i) => {
+            html += `<p>${i + 1}. ${q.q}</p>`;
+            q.a.forEach((ans, j) => {
+                html += `<label><input type="radio" name="q${i}" value="${j}"> ${ans}</label>`;
+            });
+        });
+        document.getElementById("quiz").innerHTML = html;
+    }
+
+    function submitExam() {
+        score = 0;
+        questions.forEach((q, i) => {
+            let selected = document.querySelector(`input[name=q${i}]:checked`);
+            if (selected && parseInt(selected.value) === q.c) {
+                score++;
+            }
+        });
+
+        let percent = (score / questions.length) * 100;
+        let resultText = `Siz ${questions.length} ta savoldan ${score} tasiga to'g'ri javob berdingiz (${percent}%).<br><br>`;
+        
+        if (percent >= 80) resultText += "🎉 Ajoyib natija! Siz bu darsni to'liq o'zlashtirdingiz.";
+        else if (percent >= 60) resultText += "👍 Yaxshi, lekin yana ozroq takrorlash kerak.";
+        else resultText += "❌ Qoniqarsiz. Iltimos, videodarslikni qayta ko'rib chiqing.";
+
+        document.getElementById("score-text").innerHTML = resultText;
+        showScreen("result-screen");
+    }
+</script>
+</body>
+</html>

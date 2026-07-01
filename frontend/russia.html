@@ -1,0 +1,2809 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-5 kun: Rus alifbosi, Tanishuv, Sonlar, Ranglar va Kasblar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #dce4ec;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0a1e2f 0%, #1a3a5a 100%);
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #ffb347;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header .brand .logo {
+            background: #ffb347;
+            color: #0a1e2f;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .header .brand h1 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .header .brand h1 span {
+            font-weight: 300;
+            color: #7aaec9;
+        }
+
+        .header .brand small {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 400;
+            color: #5f8db0;
+        }
+
+        .header .right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header .right .day-badge {
+            background: #ffb347;
+            color: #0a1e2f;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .right .points {
+            background: #1a3a5a;
+            color: #ffb347;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ffb34740;
+        }
+
+        /* ===== NAVIGATION TABS ===== */
+        .nav-tabs {
+            display: flex;
+            background: #f0f4f8;
+            border-bottom: 2px solid #e5ecf3;
+            padding: 0 16px;
+            gap: 2px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tabs .tab {
+            padding: 12px 14px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #3a6a8f;
+            border-bottom: 3px solid transparent;
+            transition: 0.15s;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tabs .tab:hover {
+            color: #0a1e2f;
+            background: #e8eef5;
+        }
+
+        .nav-tabs .tab.active {
+            color: #0a1e2f;
+            border-bottom-color: #ffb347;
+            background: white;
+        }
+
+        .nav-tabs .tab .tab-status {
+            font-size: 0.55rem;
+            background: #e5ecf3;
+            padding: 1px 8px;
+            border-radius: 20px;
+            color: #3a6a8f;
+        }
+
+        .nav-tabs .tab .tab-status.done {
+            background: #00b4d820;
+            color: #007a9a;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            padding: 28px 32px 36px 32px;
+        }
+
+        .day-content {
+            display: none;
+        }
+
+        .day-content.active {
+            display: block;
+        }
+
+        /* ===== NAVIGATION BUTTONS ===== */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid #e5ecf3;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-buttons .btn-nav {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-buttons .btn-nav.prev {
+            background: #e5ecf3;
+            color: #3a6a8f;
+        }
+
+        .nav-buttons .btn-nav.prev:hover {
+            background: #d0dae5;
+            transform: translateX(-2px);
+        }
+
+        .nav-buttons .btn-nav.next {
+            background: #00b4d8;
+            color: white;
+        }
+
+        .nav-buttons .btn-nav.next:hover {
+            background: #0095b8;
+            transform: translateX(2px);
+        }
+
+        .nav-buttons .btn-nav.next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== LESSON HEADER ===== */
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e5ecf3;
+            padding-bottom: 16px;
+        }
+
+        .lesson-header .title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0a1e2f;
+        }
+
+        .lesson-header .title h1 small {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #3a6a8f;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .lesson-header .stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .lesson-header .stats .stat {
+            background: #f7f9fc;
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e5ecf3;
+            min-width: 70px;
+        }
+
+        .lesson-header .stats .stat .num {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0a1e2f;
+        }
+
+        .lesson-header .stats .stat .label {
+            font-size: 0.65rem;
+            color: #3a6a8f;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container {
+            margin-bottom: 28px;
+        }
+
+        .progress-container .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #3a6a8f;
+            margin-bottom: 4px;
+        }
+
+        .progress-container .progress-bar {
+            height: 8px;
+            background: #e5ecf3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-container .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00b4d8, #ffb347);
+            border-radius: 10px;
+            width: 0%;
+            transition: 0.5s;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            background: #f7f9fc;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e5ecf3;
+        }
+
+        .section .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section .section-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0a1e2f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section .section-header h2 i {
+            color: #ffb347;
+        }
+
+        .section .section-header .badge {
+            background: #0a1e2f;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .section .section-desc {
+            color: #3a6a8f;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            padding: 10px 16px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #00b4d8;
+        }
+
+        /* ===== ALPHABET GRID ===== */
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 6px;
+        }
+
+        .alphabet-grid .letter-box {
+            background: white;
+            border: 2px solid #e5ecf3;
+            border-radius: 8px;
+            padding: 8px 4px;
+            text-align: center;
+            transition: 0.15s;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+        }
+
+        .alphabet-grid .letter-box:hover {
+            border-color: #00b4d8;
+            transform: translateY(-2px);
+        }
+
+        .alphabet-grid .letter-box.learned {
+            border-color: #00b4d8;
+            background: #e8f4fa;
+        }
+
+        .alphabet-grid .letter-box .letter {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0a1e2f;
+        }
+
+        .alphabet-grid .letter-box .sound {
+            font-size: 0.6rem;
+            color: #3a6a8f;
+            display: block;
+        }
+
+        .alphabet-grid .letter-box .check {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #00b4d8;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .alphabet-grid .letter-box.learned .check {
+            display: flex;
+        }
+
+        /* ===== WORDS (AUDIO) ===== */
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .word-card {
+            background: white;
+            border-radius: 10px;
+            padding: 14px 16px;
+            border: 2px solid #e5ecf3;
+            transition: 0.15s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+        }
+
+        .word-card:hover {
+            border-color: #00b4d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.12);
+        }
+
+        .word-card .play-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: #00b4d8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: 0.15s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .word-card .play-btn:hover {
+            background: #ffb347;
+            transform: scale(1.05);
+        }
+
+        .word-card .play-btn.playing {
+            background: #ffb347;
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .word-card .word-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .word-card .word-info .russian {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0a1e2f;
+        }
+
+        .word-card .word-info .uzbek {
+            font-size: 0.85rem;
+            color: #3a6a8f;
+        }
+
+        .word-card .word-info .pronounce {
+            font-size: 0.7rem;
+            color: #5f8db0;
+            font-style: italic;
+        }
+
+        .word-card .status-badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #3a6a8f;
+            background: #eef2f7;
+            padding: 3px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .word-card .status-badge.learned {
+            background: #00b4d820;
+            color: #007a9a;
+        }
+
+        /* ===== NUMBERS GRID ===== */
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+        }
+
+        .number-item {
+            background: white;
+            border: 2px solid #e5ecf3;
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            transition: 0.15s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .number-item:hover {
+            border-color: #00b4d8;
+            transform: translateY(-2px);
+        }
+
+        .number-item .num {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0a1e2f;
+        }
+
+        .number-item .russian {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1a3a5a;
+        }
+
+        .number-item .play-btn-small {
+            width: 28px;
+            height: 28px;
+            background: #00b4d8;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.6rem;
+            border: none;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: 0.15s;
+        }
+
+        .number-item .play-btn-small:hover {
+            background: #ffb347;
+        }
+
+        .number-item .play-btn-small.playing {
+            background: #ffb347;
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        .number-item .check-num {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #00b4d8;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .number-item.learned .check-num {
+            display: flex;
+        }
+
+        .number-item.learned {
+            border-color: #00b4d8;
+            background: #e8f4fa;
+        }
+
+        /* ===== COLORS GRID ===== */
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px 22px;
+        }
+
+        .color-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px 26px;
+            border: 2px solid #e5ecf3;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            min-height: 92px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .color-card:hover {
+            border-color: #00b4d8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 180, 216, 0.15);
+        }
+
+        .color-card .color-box {
+            width: 68px;
+            height: 68px;
+            min-width: 68px;
+            border-radius: 14px;
+            border: 2px solid #dce4ec;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .color-card:hover .color-box {
+            transform: scale(1.02);
+        }
+
+        .color-card .color-info {
+            flex: 1;
+            min-width: 0;
+            padding-right: 10px;
+        }
+
+        .color-card .color-info .russian {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0a1e2f;
+            letter-spacing: -0.3px;
+        }
+
+        .color-card .color-info .uzbek {
+            font-size: 0.92rem;
+            color: #3a6a8f;
+            margin-top: 1px;
+        }
+
+        .color-card .color-info .pronounce {
+            font-size: 0.75rem;
+            color: #5f8db0;
+            font-style: italic;
+            margin-top: 2px;
+            opacity: 0.8;
+        }
+
+        .color-card .right-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .color-card .play-btn {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            background: linear-gradient(135deg, #00b4d8, #0095b8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.25);
+        }
+
+        .color-card .play-btn:hover {
+            background: linear-gradient(135deg, #ffb347, #e69e30);
+            transform: scale(1.06);
+            box-shadow: 0 6px 20px rgba(255, 179, 71, 0.35);
+        }
+
+        .color-card .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .color-card .play-btn.playing {
+            background: linear-gradient(135deg, #ffb347, #e69e30);
+            animation: pulse 0.8s ease-in-out infinite;
+            box-shadow: 0 6px 20px rgba(255, 179, 71, 0.4);
+        }
+
+        .color-card .status-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #3a6a8f;
+            background: #eef2f7;
+            padding: 5px 16px;
+            border-radius: 30px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .color-card .status-badge.learned {
+            background: #00b4d820;
+            color: #007a9a;
+            border-color: #00b4d840;
+        }
+
+        .color-card .check-color {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #00b4d8;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            font-size: 0.7rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.4);
+            border: 2px solid white;
+        }
+
+        .color-card.learned .check-color {
+            display: flex;
+        }
+
+        .color-card.learned {
+            border-color: #00b4d8;
+            background: #f0f8fe;
+        }
+
+        /* ===== PROFESSIONS GRID (5-KUN) ===== */
+        .professions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .profession-card {
+            background: white;
+            border-radius: 14px;
+            padding: 18px 22px;
+            border: 2px solid #e5ecf3;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            min-height: 80px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .profession-card:hover {
+            border-color: #00b4d8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 180, 216, 0.12);
+        }
+
+        .profession-card .profession-icon {
+            width: 54px;
+            height: 54px;
+            min-width: 54px;
+            background: linear-gradient(135deg, #0a1e2f, #1a3a5a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffb347;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .profession-card .profession-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profession-card .profession-info .russian {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0a1e2f;
+        }
+
+        .profession-card .profession-info .uzbek {
+            font-size: 0.9rem;
+            color: #3a6a8f;
+        }
+
+        .profession-card .profession-info .pronounce {
+            font-size: 0.7rem;
+            color: #5f8db0;
+            font-style: italic;
+            margin-top: 1px;
+        }
+
+        .profession-card .right-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .profession-card .play-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: #00b4d8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2);
+        }
+
+        .profession-card .play-btn:hover {
+            background: #ffb347;
+            transform: scale(1.06);
+            box-shadow: 0 6px 20px rgba(255, 179, 71, 0.3);
+        }
+
+        .profession-card .play-btn.playing {
+            background: #ffb347;
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        .profession-card .status-badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #3a6a8f;
+            background: #eef2f7;
+            padding: 4px 14px;
+            border-radius: 30px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .profession-card .status-badge.learned {
+            background: #00b4d820;
+            color: #007a9a;
+            border: 1px solid #00b4d840;
+        }
+
+        .profession-card .check-prof {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #00b4d8;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 0.6rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+            border: 2px solid white;
+        }
+
+        .profession-card.learned .check-prof {
+            display: flex;
+        }
+
+        .profession-card.learned {
+            border-color: #00b4d8;
+            background: #f0f8fe;
+        }
+
+        /* ===== DIALOGUE ===== */
+        .dialogue-box {
+            background: white;
+            border-radius: 10px;
+            padding: 16px 20px;
+            border: 2px solid #e5ecf3;
+            margin-top: 12px;
+        }
+
+        .dialogue-box .dialogue-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .dialogue-box .dialogue-line:last-child {
+            border-bottom: none;
+        }
+
+        .dialogue-box .dialogue-line .speaker {
+            font-weight: 700;
+            color: #0a1e2f;
+            min-width: 70px;
+            font-size: 0.85rem;
+        }
+
+        .dialogue-box .dialogue-line .speaker .role {
+            font-weight: 400;
+            color: #3a6a8f;
+            font-size: 0.65rem;
+            display: block;
+        }
+
+        .dialogue-box .dialogue-line .text {
+            flex: 1;
+        }
+
+        .dialogue-box .dialogue-line .text .russian {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0a1e2f;
+        }
+
+        .dialogue-box .dialogue-line .text .uzbek {
+            font-size: 0.8rem;
+            color: #3a6a8f;
+        }
+
+        .dialogue-box .dialogue-line .play-btn-small {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            background: #00b4d8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+            transition: 0.15s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .dialogue-box .dialogue-line .play-btn-small:hover {
+            background: #ffb347;
+            transform: scale(1.05);
+        }
+
+        .dialogue-box .dialogue-line .play-btn-small.playing {
+            background: #ffb347;
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        .mark-read-btn {
+            background: #00b4d8;
+            color: white;
+            border: none;
+            padding: 6px 24px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.15s;
+        }
+
+        .mark-read-btn:hover {
+            background: #0095b8;
+            transform: scale(1.02);
+        }
+
+        .mark-read-btn.done {
+            background: #00b4d8;
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        /* ===== LESSON CARDS ===== */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 10px;
+            padding: 16px 18px;
+            border: 2px solid #e5ecf3;
+            transition: 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #00b4d8;
+            transition: 0.3s;
+        }
+
+        .lesson-card:hover {
+            border-color: #00b4d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.08);
+        }
+
+        .lesson-card .lesson-number {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #00b4d8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .lesson-card .lesson-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0a1e2f;
+            margin: 4px 0 6px 0;
+        }
+
+        .lesson-card .lesson-title i {
+            margin-right: 6px;
+            color: #ffb347;
+        }
+
+        .lesson-card .lesson-desc {
+            font-size: 0.85rem;
+            color: #3a6a8f;
+            line-height: 1.4;
+        }
+
+        .lesson-card .lesson-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #3a6a8f;
+            flex-wrap: wrap;
+        }
+
+        .lesson-card .lesson-status .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e5ecf3;
+            flex-shrink: 0;
+        }
+
+        .lesson-card .lesson-status .dot.done {
+            background: #00b4d8;
+        }
+
+        .lesson-card .lesson-status .dot.active {
+            background: #ffb347;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        .lesson-card .mark-read-btn {
+            margin-left: auto;
+            background: #00b4d8;
+            color: white;
+            border: none;
+            padding: 3px 16px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+
+        .lesson-card .mark-read-btn:hover {
+            background: #0095b8;
+            transform: scale(1.02);
+        }
+
+        .lesson-card .done-label {
+            margin-left: auto;
+            color: #00b4d8;
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* ===== GAME SECTION ===== */
+        .game-section {
+            background: linear-gradient(135deg, #f7f9fc 0%, #e8f1fa 100%);
+            border-radius: 12px;
+            padding: 20px 24px;
+            border: 2px solid #ffb347;
+            margin-top: 24px;
+        }
+
+        .game-section .game-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .game-section .game-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0a1e2f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-section .game-header h2 i {
+            color: #ffb347;
+        }
+
+        .game-section .game-header .game-stats {
+            display: flex;
+            gap: 16px;
+        }
+
+        .game-section .game-header .game-stats span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0a1e2f;
+            background: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid #e5ecf3;
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e5ecf3;
+        }
+
+        .quiz-container .quiz-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0a1e2f;
+            margin-bottom: 16px;
+            padding: 10px;
+            background: #f7f9fc;
+            border-radius: 8px;
+        }
+
+        .quiz-container .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+        }
+
+        .quiz-container .quiz-options .option {
+            background: #f7f9fc;
+            border: 2px solid #e5ecf3;
+            border-radius: 8px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: center;
+            font-weight: 500;
+            color: #0a1e2f;
+        }
+
+        .quiz-container .quiz-options .option:hover {
+            border-color: #00b4d8;
+            background: #e8f4fa;
+        }
+
+        .quiz-container .quiz-options .option.correct {
+            border-color: #00b4d8;
+            background: #00b4d820;
+        }
+
+        .quiz-container .quiz-options .option.wrong {
+            border-color: #e74c3c;
+            background: #e74c3c20;
+        }
+
+        .quiz-container .quiz-options .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .quiz-container .quiz-feedback {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .quiz-container .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-container .quiz-feedback.success {
+            background: #00b4d820;
+            color: #007a9a;
+            border: 1px solid #00b4d8;
+        }
+
+        .quiz-container .quiz-feedback.error {
+            background: #e74c3c20;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+        }
+
+        .quiz-container .quiz-next {
+            margin-top: 14px;
+            background: #0a1e2f;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .quiz-container .quiz-next:hover {
+            background: #1a3a5a;
+            transform: scale(1.02);
+        }
+
+        .quiz-container .quiz-next.show {
+            display: inline-block;
+        }
+
+        .quiz-container .quiz-progress {
+            font-size: 0.75rem;
+            color: #3a6a8f;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .content {
+                padding: 16px;
+            }
+            .header {
+                padding: 12px 16px;
+            }
+            .nav-tabs {
+                padding: 0 8px;
+            }
+            .nav-tabs .tab {
+                padding: 8px 10px;
+                font-size: 0.7rem;
+            }
+            .lesson-header .title h1 {
+                font-size: 1.4rem;
+            }
+            .alphabet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            }
+            .words-grid {
+                grid-template-columns: 1fr;
+            }
+            .numbers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            .colors-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .professions-grid {
+                grid-template-columns: 1fr;
+            }
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+            .quiz-container .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            .section {
+                padding: 14px 16px;
+            }
+            .word-card {
+                padding: 12px 14px;
+            }
+            .dialogue-box .dialogue-line {
+                flex-wrap: wrap;
+            }
+            .dialogue-box .dialogue-line .speaker {
+                min-width: 60px;
+            }
+            .nav-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-buttons .btn-nav {
+                justify-content: center;
+            }
+            .color-card {
+                padding: 18px 20px;
+                gap: 16px;
+                min-height: 78px;
+            }
+            .color-card .color-box {
+                width: 56px;
+                height: 56px;
+                min-width: 56px;
+            }
+            .color-card .play-btn {
+                width: 46px;
+                height: 46px;
+                min-width: 46px;
+                font-size: 1.1rem;
+            }
+            .color-card .color-info .russian {
+                font-size: 1.1rem;
+            }
+            .color-card .right-section {
+                gap: 12px;
+            }
+            .color-card .status-badge {
+                font-size: 0.6rem;
+                padding: 4px 12px;
+            }
+            .profession-card {
+                padding: 14px 18px;
+                gap: 14px;
+                min-height: 70px;
+                flex-wrap: wrap;
+            }
+            .profession-card .profession-icon {
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                font-size: 1.3rem;
+            }
+            .profession-card .play-btn {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 0.85rem;
+            }
+            .profession-card .profession-info .russian {
+                font-size: 1rem;
+            }
+            .profession-card .right-section {
+                gap: 10px;
+                margin-left: auto;
+            }
+            .profession-card .status-badge {
+                font-size: 0.55rem;
+                padding: 3px 10px;
+            }
+            .profession-card .check-prof {
+                width: 20px;
+                height: 20px;
+                font-size: 0.5rem;
+                top: -6px;
+                right: -6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .alphabet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+                gap: 4px;
+            }
+            .alphabet-grid .letter-box .letter {
+                font-size: 1rem;
+            }
+            .alphabet-grid .letter-box .sound {
+                font-size: 0.5rem;
+            }
+            .word-card .play-btn {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 0.85rem;
+            }
+            .word-card .word-info .russian {
+                font-size: 1rem;
+            }
+            .lesson-header .stats .stat {
+                min-width: 55px;
+                padding: 4px 10px;
+            }
+            .lesson-header .stats .stat .num {
+                font-size: 1rem;
+            }
+            .dialogue-box {
+                padding: 12px 14px;
+            }
+            .dialogue-box .dialogue-line .text .russian {
+                font-size: 0.9rem;
+            }
+            .nav-tabs .tab {
+                font-size: 0.6rem;
+                padding: 4px 6px;
+            }
+            .numbers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+            .number-item .num {
+                font-size: 0.9rem;
+            }
+            .number-item .russian {
+                font-size: 0.7rem;
+            }
+            .color-card {
+                padding: 14px 16px;
+                gap: 12px;
+                min-height: 68px;
+                flex-wrap: wrap;
+            }
+            .color-card .color-box {
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+            }
+            .color-card .play-btn {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 0.9rem;
+            }
+            .color-card .color-info .russian {
+                font-size: 1rem;
+            }
+            .color-card .color-info .uzbek {
+                font-size: 0.78rem;
+            }
+            .color-card .color-info .pronounce {
+                font-size: 0.65rem;
+            }
+            .color-card .right-section {
+                gap: 10px;
+                margin-left: auto;
+            }
+            .color-card .status-badge {
+                font-size: 0.55rem;
+                padding: 3px 10px;
+            }
+            .color-card .check-color {
+                width: 22px;
+                height: 22px;
+                font-size: 0.55rem;
+                top: -8px;
+                right: -8px;
+            }
+            .colors-grid {
+                gap: 14px;
+            }
+            .profession-card {
+                padding: 12px 14px;
+                gap: 12px;
+                min-height: 60px;
+            }
+            .profession-card .profession-icon {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 1.1rem;
+            }
+            .profession-card .play-btn {
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+                font-size: 0.75rem;
+            }
+            .profession-card .profession-info .russian {
+                font-size: 0.9rem;
+            }
+            .profession-card .profession-info .uzbek {
+                font-size: 0.75rem;
+            }
+            .profession-card .status-badge {
+                font-size: 0.5rem;
+                padding: 2px 8px;
+            }
+            .professions-grid {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="brand">
+            <div class="logo">Р</div>
+            <div>
+                <h1>Quruvchi <span>· Rus tili</span></h1>
+                <small>1-5 kunlar</small>
+            </div>
+        </div>
+        <div class="right">
+            <div class="points">
+                <i class="fas fa-star"></i> <span id="totalPoints">0</span>
+            </div>
+            <div class="day-badge" id="dayBadge">
+                <i class="fas fa-sun"></i> 1-kun
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== NAVIGATION TABS ===== -->
+    <div class="nav-tabs">
+        <div class="tab active" data-day="1" onclick="switchDay(1)">
+            <i class="fas fa-font"></i> 1-kun
+            <span class="tab-status" id="tab1Status">0%</span>
+        </div>
+        <div class="tab" data-day="2" onclick="switchDay(2)">
+            <i class="fas fa-handshake"></i> 2-kun
+            <span class="tab-status" id="tab2Status">0%</span>
+        </div>
+        <div class="tab" data-day="3" onclick="switchDay(3)">
+            <i class="fas fa-calculator"></i> 3-kun
+            <span class="tab-status" id="tab3Status">0%</span>
+        </div>
+        <div class="tab" data-day="4" onclick="switchDay(4)">
+            <i class="fas fa-palette"></i> 4-kun
+            <span class="tab-status" id="tab4Status">0%</span>
+        </div>
+        <div class="tab" data-day="5" onclick="switchDay(5)">
+            <i class="fas fa-hard-hat"></i> 5-kun
+            <span class="tab-status" id="tab5Status">0%</span>
+        </div>
+    </div>
+
+    <!-- ===== DAY 1 CONTENT ===== -->
+    <div class="content day-content active" id="day1Content">
+        <div class="lesson-header">
+            <div class="title">
+                <h1>📚 Rus alifbosi va birinchi so'zlar <small>Harflarni o'rganing, so'zlarni tinglang</small></h1>
+            </div>
+            <div class="stats">
+                <div class="stat"><div class="num" id="letterCount">0/33</div><div class="label">Harflar</div></div>
+                <div class="stat"><div class="num" id="wordCount1">0/6</div><div class="label">So'zlar</div></div>
+                <div class="stat"><div class="num" id="lessonCount1">0/3</div><div class="label">Darslar</div></div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-labels"><span>1-kun progressi</span><span id="progressPercent1">0%</span></div>
+            <div class="progress-bar"><div class="fill" id="progressFill1" style="width:0%;"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-font"></i> Rus alifbosi — 33 harf</h2><span class="badge">Yodlash</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#00b4d8;"></i> Har bir harfni o'rganing. Yodlaganingizdan so'ng harf ustiga bosing.</div>
+            <div class="alphabet-grid" id="alphabetGrid"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-headphones"></i> Birinchi so'zlar — audio bilan</h2><span class="badge">Tinglang</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#ffb347;"></i> Har bir so'z kartasida <strong>▶️ audio tugmasi</strong> mavjud.</div>
+            <div class="words-grid" id="wordsGrid1"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-book-open"></i> Darslar</h2><span class="badge" id="lessonBadge1">0 / 3</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#00b4d8;"></i> Har bir darsni o'qib chiqing. Dars oxiridagi <strong>"✅ O'qildi"</strong> tugmasini bosing.</div>
+            <div class="lessons-grid" id="lessonsGrid1"></div>
+        </div>
+
+        <div class="game-section">
+            <div class="game-header">
+                <h2><i class="fas fa-gamepad"></i> 🎮 O'yin</h2>
+                <div class="game-stats"><span><i class="fas fa-check-circle" style="color:#00b4d8;"></i> <span id="correctCount1">0</span></span><span><i class="fas fa-times-circle" style="color:#e74c3c;"></i> <span id="wrongCount1">0</span></span></div>
+            </div>
+            <div class="quiz-container" id="quizContainer1">
+                <div class="quiz-progress" id="quizProgress1">Savol 1 / 6</div>
+                <div class="quiz-question" id="quizQuestion1">Savol yuklanmoqda...</div>
+                <div class="quiz-options" id="quizOptions1"></div>
+                <div class="quiz-feedback" id="quizFeedback1"></div>
+                <button class="quiz-next" id="quizNext1">Keyingi savol →</button>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav prev" disabled><i class="fas fa-arrow-left"></i> Oldingi kun</button>
+            <button class="btn-nav next" onclick="switchDay(2)">2-kun → <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- ===== DAY 2 CONTENT ===== -->
+    <div class="content day-content" id="day2Content">
+        <div class="lesson-header">
+            <div class="title"><h1>🤝 Tanishuv — Знакомство <small>O'zingizni tanishtirish va savol-javoblar</small></h1></div>
+            <div class="stats">
+                <div class="stat"><div class="num" id="wordCount2">0/4</div><div class="label">So'zlar</div></div>
+                <div class="stat"><div class="num" id="dialogueCount">0/1</div><div class="label">Dialoglar</div></div>
+                <div class="stat"><div class="num" id="lessonCount2">0/2</div><div class="label">Darslar</div></div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-labels"><span>2-kun progressi</span><span id="progressPercent2">0%</span></div>
+            <div class="progress-bar"><div class="fill" id="progressFill2" style="width:0%;"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-headphones"></i> Tanishuv so'zlari — audio bilan</h2><span class="badge">Tinglang</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#ffb347;"></i> Har bir so'z kartasida <strong>▶️ audio tugmasi</strong> mavjud.</div>
+            <div class="words-grid" id="wordsGrid2"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-comments"></i> Dialog — tanishuv</h2><span class="badge">Tinglang</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#00b4d8;"></i> Har bir satrda <strong>▶️ audio tugmasi</strong> mavjud.</div>
+            <div class="dialogue-box" id="dialogueBox"></div>
+            <div style="margin-top:12px; text-align:center;"><button class="mark-read-btn" id="dialogueComplete">✅ Dialog o'qildi</button></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-book-open"></i> Darslar</h2><span class="badge" id="lessonBadge2">0 / 2</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#00b4d8;"></i> Har bir darsni o'qib chiqing.</div>
+            <div class="lessons-grid" id="lessonsGrid2"></div>
+        </div>
+
+        <div class="game-section">
+            <div class="game-header">
+                <h2><i class="fas fa-gamepad"></i> 🎮 O'yin</h2>
+                <div class="game-stats"><span><i class="fas fa-check-circle" style="color:#00b4d8;"></i> <span id="correctCount2">0</span></span><span><i class="fas fa-times-circle" style="color:#e74c3c;"></i> <span id="wrongCount2">0</span></span></div>
+            </div>
+            <div class="quiz-container" id="quizContainer2">
+                <div class="quiz-progress" id="quizProgress2">Savol 1 / 6</div>
+                <div class="quiz-question" id="quizQuestion2">Savol yuklanmoqda...</div>
+                <div class="quiz-options" id="quizOptions2"></div>
+                <div class="quiz-feedback" id="quizFeedback2"></div>
+                <button class="quiz-next" id="quizNext2">Keyingi savol →</button>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav prev" onclick="switchDay(1)"><i class="fas fa-arrow-left"></i> 1-kun</button>
+            <button class="btn-nav next" onclick="switchDay(3)">3-kun → <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- ===== DAY 3 CONTENT ===== -->
+    <div class="content day-content" id="day3Content">
+        <div class="lesson-header">
+            <div class="title"><h1>🔢 Sonlar — Числа <small>1-10 va 10,20,30,40,50,60,70,80,90,100</small></h1></div>
+            <div class="stats">
+                <div class="stat"><div class="num" id="numberCount">0/19</div><div class="label">Sonlar</div></div>
+                <div class="stat"><div class="num" id="lessonCount3">0/2</div><div class="label">Darslar</div></div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-labels"><span>3-kun progressi</span><span id="progressPercent3">0%</span></div>
+            <div class="progress-bar"><div class="fill" id="progressFill3" style="width:0%;"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-headphones"></i> Sonlar 1-100 — audio bilan</h2><span class="badge">Tinglang</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#ffb347;"></i> Har bir songa bosing — ruscha talaffuz eshitiladi. Yodlaganingizda ustiga bosing — <strong>yashil</strong> rangga aylanadi.</div>
+            <div class="numbers-grid" id="numbersGrid"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-book-open"></i> Darslar</h2><span class="badge" id="lessonBadge3">0 / 2</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#00b4d8;"></i> Har bir darsni o'qib chiqing.</div>
+            <div class="lessons-grid" id="lessonsGrid3"></div>
+        </div>
+
+        <div class="game-section">
+            <div class="game-header">
+                <h2><i class="fas fa-gamepad"></i> 🎮 O'yin — Sonlar</h2>
+                <div class="game-stats"><span><i class="fas fa-check-circle" style="color:#00b4d8;"></i> <span id="correctCount3">0</span></span><span><i class="fas fa-times-circle" style="color:#e74c3c;"></i> <span id="wrongCount3">0</span></span></div>
+            </div>
+            <div class="quiz-container" id="quizContainer3">
+                <div class="quiz-progress" id="quizProgress3">Savol 1 / 8</div>
+                <div class="quiz-question" id="quizQuestion3">Savol yuklanmoqda...</div>
+                <div class="quiz-options" id="quizOptions3"></div>
+                <div class="quiz-feedback" id="quizFeedback3"></div>
+                <button class="quiz-next" id="quizNext3">Keyingi savol →</button>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav prev" onclick="switchDay(2)"><i class="fas fa-arrow-left"></i> 2-kun</button>
+            <button class="btn-nav next" onclick="switchDay(4)">4-kun → <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- ===== DAY 4 CONTENT ===== -->
+    <div class="content day-content" id="day4Content">
+        <div class="lesson-header">
+            <div class="title"><h1>🎨 Ranglar — Цвета <small>Красный, Белый, Чёрный, Жёлтый</small></h1></div>
+            <div class="stats">
+                <div class="stat"><div class="num" id="colorCount">0/4</div><div class="label">Ranglar</div></div>
+                <div class="stat"><div class="num" id="lessonCount4">0/2</div><div class="label">Darslar</div></div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-labels"><span>4-kun progressi</span><span id="progressPercent4">0%</span></div>
+            <div class="progress-bar"><div class="fill" id="progressFill4" style="width:0%;"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-headphones"></i> Ranglar — audio bilan</h2><span class="badge">Tinglang</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#ffb347;"></i> Har bir rang kartasida <strong>▶️ audio tugmasi</strong> va rang namunasi mavjud. Yodlaganingizda ustiga bosing — <strong>yashil</strong> rangga aylanadi.</div>
+            <div class="colors-grid" id="colorsGrid"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-book-open"></i> Darslar</h2><span class="badge" id="lessonBadge4">0 / 2</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#00b4d8;"></i> Har bir darsni o'qib chiqing.</div>
+            <div class="lessons-grid" id="lessonsGrid4"></div>
+        </div>
+
+        <div class="game-section">
+            <div class="game-header">
+                <h2><i class="fas fa-gamepad"></i> 🎮 O'yin — Ranglar</h2>
+                <div class="game-stats"><span><i class="fas fa-check-circle" style="color:#00b4d8;"></i> <span id="correctCount4">0</span></span><span><i class="fas fa-times-circle" style="color:#e74c3c;"></i> <span id="wrongCount4">0</span></span></div>
+            </div>
+            <div class="quiz-container" id="quizContainer4">
+                <div class="quiz-progress" id="quizProgress4">Savol 1 / 4</div>
+                <div class="quiz-question" id="quizQuestion4">Savol yuklanmoqda...</div>
+                <div class="quiz-options" id="quizOptions4"></div>
+                <div class="quiz-feedback" id="quizFeedback4"></div>
+                <button class="quiz-next" id="quizNext4">Keyingi savol →</button>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav prev" onclick="switchDay(3)"><i class="fas fa-arrow-left"></i> 3-kun</button>
+            <button class="btn-nav next" onclick="switchDay(5)">5-kun → <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- ===== DAY 5 CONTENT ===== -->
+    <div class="content day-content" id="day5Content">
+        <div class="lesson-header">
+            <div class="title"><h1>🏗️ Qurilishdagi kasblar — Профессии <small>Строитель, Каменщик, Штукатур, Маляр, Плотник, Сварщик, Электрик</small></h1></div>
+            <div class="stats">
+                <div class="stat"><div class="num" id="professionCount">0/7</div><div class="label">Kasblar</div></div>
+                <div class="stat"><div class="num" id="lessonCount5">0/2</div><div class="label">Darslar</div></div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-labels"><span>5-kun progressi</span><span id="progressPercent5">0%</span></div>
+            <div class="progress-bar"><div class="fill" id="progressFill5" style="width:0%;"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-headphones"></i> Qurilish kasblari — audio bilan</h2><span class="badge">Tinglang</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#ffb347;"></i> Har bir kasb kartasida <strong>▶️ audio tugmasi</strong> mavjud. Yodlaganingizda ustiga bosing — <strong>yashil</strong> rangga aylanadi.</div>
+            <div class="professions-grid" id="professionsGrid"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2><i class="fas fa-book-open"></i> Darslar</h2><span class="badge" id="lessonBadge5">0 / 2</span></div>
+            <div class="section-desc"><i class="fas fa-info-circle" style="color:#00b4d8;"></i> Har bir darsni o'qib chiqing.</div>
+            <div class="lessons-grid" id="lessonsGrid5"></div>
+        </div>
+
+        <div class="game-section">
+            <div class="game-header">
+                <h2><i class="fas fa-gamepad"></i> 🎮 O'yin — Kasblar</h2>
+                <div class="game-stats"><span><i class="fas fa-check-circle" style="color:#00b4d8;"></i> <span id="correctCount5">0</span></span><span><i class="fas fa-times-circle" style="color:#e74c3c;"></i> <span id="wrongCount5">0</span></span></div>
+            </div>
+            <div class="quiz-container" id="quizContainer5">
+                <div class="quiz-progress" id="quizProgress5">Savol 1 / 7</div>
+                <div class="quiz-question" id="quizQuestion5">Savol yuklanmoqda...</div>
+                <div class="quiz-options" id="quizOptions5"></div>
+                <div class="quiz-feedback" id="quizFeedback5"></div>
+                <button class="quiz-next" id="quizNext5">Keyingi savol →</button>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav prev" onclick="switchDay(4)"><i class="fas fa-arrow-left"></i> 4-kun</button>
+            <button class="btn-nav next" disabled>Keyingi kun <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ============================================================
+    // DAY 1 DATA
+    // ============================================================
+    const alphabet = [
+        { letter: 'А', sound: 'a' }, { letter: 'Б', sound: 'b' }, { letter: 'В', sound: 'v' },
+        { letter: 'Г', sound: 'g' }, { letter: 'Д', sound: 'd' }, { letter: 'Е', sound: 'ye' },
+        { letter: 'Ё', sound: 'yo' }, { letter: 'Ж', sound: 'zh' }, { letter: 'З', sound: 'z' },
+        { letter: 'И', sound: 'ee' }, { letter: 'Й', sound: 'y' }, { letter: 'К', sound: 'k' },
+        { letter: 'Л', sound: 'l' }, { letter: 'М', sound: 'm' }, { letter: 'Н', sound: 'n' },
+        { letter: 'О', sound: 'o' }, { letter: 'П', sound: 'p' }, { letter: 'Р', sound: 'r' },
+        { letter: 'С', sound: 's' }, { letter: 'Т', sound: 't' }, { letter: 'У', sound: 'u' },
+        { letter: 'Ф', sound: 'f' }, { letter: 'Х', sound: 'kh' }, { letter: 'Ц', sound: 'ts' },
+        { letter: 'Ч', sound: 'ch' }, { letter: 'Ш', sound: 'sh' }, { letter: 'Щ', sound: 'shch' },
+        { letter: 'Ъ', sound: 'hard sign' }, { letter: 'Ы', sound: 'y' }, { letter: 'Ь', sound: 'soft sign' },
+        { letter: 'Э', sound: 'e' }, { letter: 'Ю', sound: 'yu' }, { letter: 'Я', sound: 'ya' }
+    ];
+
+    const words1 = [
+        { russian: 'Здравствуйте', uzbek: 'Assalomu alaykum', pronounce: '[zdra-stvuĭ-te]' },
+        { russian: 'Привет', uzbek: 'Salom', pronounce: '[pri-vyet]' },
+        { russian: 'Спасибо', uzbek: 'Rahmat', pronounce: '[spa-si-ba]' },
+        { russian: 'Пожалуйста', uzbek: 'Iltimos / Marhamat', pronounce: '[pa-ža-luĭ-sta]' },
+        { russian: 'Да', uzbek: 'Ha', pronounce: '[da]' },
+        { russian: 'Нет', uzbek: "Yo'q", pronounce: '[nyet]' }
+    ];
+
+    const lessons1 = [
+        { title: 'Rus alifbosi', desc: 'Kirill alifbosidagi 33 harf, ularning nomlari va tovushlari.' },
+        { title: 'Unli va undosh tovushlar', desc: 'Rus tilidagi 10 ta unli va 21 ta undosh tovush.' },
+        { title: 'Stress va ohang', desc: 'Rus tilida urg\'u (stress) so\'z ma\'nosini o\'zgartiradi.' }
+    ];
+
+    const quizData1 = [
+        { question: '"Привет" so\'zi nima degani?', options: ['Salom', 'Rahmat', 'Ha', 'Yo\'q'], correct: 0 },
+        { question: '"Спасибо" so\'zi nima degani?', options: ['Iltimos', 'Rahmat', 'Assalomu alaykum', 'Yo\'q'], correct: 1 },
+        { question: '"Да" so\'zi nima degani?', options: ['Yo\'q', 'Ha', 'Salom', 'Rahmat'], correct: 1 },
+        { question: '"Нет" so\'zi nima degani?', options: ['Ha', 'Iltimos', 'Yo\'q', 'Rahmat'], correct: 2 },
+        { question: '"Здравствуйте" so\'zi nima degani?', options: ['Salom', 'Assalomu alaykum', 'Rahmat', 'Iltimos'], correct: 1 },
+        { question: '"Пожалуйста" so\'zi nima degani?', options: ['Rahmat', 'Ha', 'Iltimos / Marhamat', 'Yo\'q'], correct: 2 }
+    ];
+
+    // ============================================================
+    // DAY 2 DATA
+    // ============================================================
+    const words2 = [
+        { russian: 'Меня зовут...', uzbek: 'Mening ismim...', pronounce: '[mi-nya za-vut]' },
+        { russian: 'Как вас зовут?', uzbek: 'Ismingiz nima?', pronounce: '[kak vas za-vut]' },
+        { russian: 'Я из Узбекистана', uzbek: "Men O'zbekistondanman", pronounce: '[ya iz uz-be-ki-sta-na]' },
+        { russian: 'Я строитель', uzbek: 'Men quruvchiman', pronounce: '[ya stra-i-tel]' }
+    ];
+
+    const dialogue = [
+        { speaker: 'Анна', role: 'Usta', russian: 'Здравствуйте! Как вас зовут?', uzbek: 'Assalomu alaykum! Ismingiz nima?' },
+        { speaker: 'Алишер', role: 'Ishchi', russian: 'Здравствуйте! Меня зовут Алишер.', uzbek: 'Assalomu alaykum! Mening ismim Alisher.' },
+        { speaker: 'Анна', role: 'Usta', russian: 'Откуда вы?', uzbek: 'Qayerdansiz?' },
+        { speaker: 'Алишер', role: 'Ishchi', russian: 'Я из Узбекистана.', uzbek: "Men O'zbekistondanman." },
+        { speaker: 'Анна', role: 'Usta', russian: 'Кем вы работаете?', uzbek: 'Kim bo\'lib ishlaysiz?' },
+        { speaker: 'Алишер', role: 'Ishchi', russian: 'Я строитель.', uzbek: 'Men quruvchiman.' }
+    ];
+
+    const lessons2 = [
+        { title: 'Tanishuv iboralari', desc: '"Меня зовут...", "Как вас зовут?" — o\'zingizni tanishtirish.' },
+        { title: 'Kelib chiqish va kasb', desc: '"Я из Узбекистана", "Я строитель" — qayerdanligingiz va kasbingiz.' }
+    ];
+
+    const quizData2 = [
+        { question: '"Меня зовут..." nima degani?', options: ['Ismingiz nima?', 'Mening ismim...', 'Men quruvchiman', "O'zbekistondanman"], correct: 1 },
+        { question: '"Как вас зовут?" nima degani?', options: ['Mening ismim...', 'Ismingiz nima?', 'Salom', 'Rahmat'], correct: 1 },
+        { question: '"Я из Узбекистана" nima degani?', options: ["Men O'zbekistondanman", 'Men quruvchiman', 'Ismingiz nima?', 'Rahmat'], correct: 0 },
+        { question: '"Я строитель" nima degani?', options: ['Men o\'qituvchiman', 'Men haydovchiman', 'Men quruvchiman', 'Men shifokorman'], correct: 2 },
+        { question: '"Откуда вы?" nima degani?', options: ['Qayerdansiz?', 'Kim bo\'lib ishlaysiz?', 'Ismingiz nima?', 'Qandaysiz?'], correct: 0 },
+        { question: '"Кем вы работаете?" nima degani?', options: ['Qayerdansiz?', 'Ismingiz nima?', 'Kim bo\'lib ishlaysiz?', 'Qandaysiz?'], correct: 2 }
+    ];
+
+    // ============================================================
+    // DAY 3 DATA
+    // ============================================================
+    const numbers = [
+        { num: 1, russian: 'один' }, { num: 2, russian: 'два' }, { num: 3, russian: 'три' },
+        { num: 4, russian: 'четыре' }, { num: 5, russian: 'пять' }, { num: 6, russian: 'шесть' },
+        { num: 7, russian: 'семь' }, { num: 8, russian: 'восемь' }, { num: 9, russian: 'девять' },
+        { num: 10, russian: 'десять' }, { num: 20, russian: 'двадцать' }, { num: 30, russian: 'тридцать' },
+        { num: 40, russian: 'сорок' }, { num: 50, russian: 'пятьдесят' }, { num: 60, russian: 'шестьдесят' },
+        { num: 70, russian: 'семьдесят' }, { num: 80, russian: 'восемьдесят' }, { num: 90, russian: 'девяносто' },
+        { num: 100, russian: 'сто' }
+    ];
+
+    const lessons3 = [
+        { title: '1 dan 10 gacha sonlar', desc: 'один, два, три, четыре, пять, шесть, семь, восемь, девять, десять — asosiy sonlarni o\'rganing.' },
+        { title: 'O\'nliklar: 10,20,30...100', desc: 'десять, двадцать, тридцать, сорок, пятьдесят, шестьдесят, семьдесят, восемьдесят, девяносто, сто — o\'nliklarni o\'rganing.' }
+    ];
+
+    const quizData3 = [
+        { question: '"один" qaysi son?', options: ['0', '1', '2', '3'], correct: 1 },
+        { question: '"два" qaysi son?', options: ['1', '2', '3', '4'], correct: 1 },
+        { question: '"три" qaysi son?', options: ['2', '3', '4', '5'], correct: 1 },
+        { question: '"пять" qaysi son?', options: ['4', '5', '6', '7'], correct: 1 },
+        { question: '"десять" qaysi son?', options: ['5', '10', '20', '100'], correct: 1 },
+        { question: '"сорок" qaysi son?', options: ['30', '40', '50', '60'], correct: 1 },
+        { question: '"сто" qaysi son?', options: ['10', '50', '100', '20'], correct: 2 },
+        { question: '"двадцать" qaysi son?', options: ['10', '20', '30', '40'], correct: 1 }
+    ];
+
+    // ============================================================
+    // DAY 4 DATA - COLORS
+    // ============================================================
+    const colors = [
+        { russian: 'Красный', uzbek: 'Qizil', pronounce: '[kras-niy]', hex: '#e74c3c' },
+        { russian: 'Белый', uzbek: 'Oq', pronounce: '[bye-lyy]', hex: '#ecf0f1' },
+        { russian: 'Чёрный', uzbek: 'Qora', pronounce: '[chor-nyy]', hex: '#2c3e50' },
+        { russian: 'Жёлтый', uzbek: 'Sariq', pronounce: '[zhol-tyy]', hex: '#f1c40f' }
+    ];
+
+    const lessons4 = [
+        { title: 'Asosiy ranglar', desc: 'Красный, Белый, Чёрный, Жёлтый — qurilishda ishlatiladigan asosiy ranglar.' },
+        { title: 'Ranglar bilan gaplar', desc: 'Bu ranglarni qanday ishlatish va qurilishda qo\'llash.' }
+    ];
+
+    const quizData4 = [
+        { question: '"Красный" qaysi rang?', options: ['Qizil', 'Oq', 'Qora', 'Sariq'], correct: 0 },
+        { question: '"Белый" qaysi rang?', options: ['Qizil', 'Oq', 'Qora', 'Sariq'], correct: 1 },
+        { question: '"Чёрный" qaysi rang?', options: ['Qizil', 'Oq', 'Qora', 'Sariq'], correct: 2 },
+        { question: '"Жёлтый" qaysi rang?', options: ['Qizil', 'Oq', 'Qora', 'Sariq'], correct: 3 }
+    ];
+
+    // ============================================================
+    // DAY 5 DATA - PROFESSIONS
+    // ============================================================
+    const professions = [
+        { russian: 'Строитель', uzbek: 'Quruvchi', pronounce: '[stra-i-tel]', icon: 'fa-hard-hat' },
+        { russian: 'Каменщик', uzbek: "G'isht teruvchi", pronounce: '[ka-myenschik]', icon: 'fa-hammer' },
+        { russian: 'Штукатур', uzbek: 'Suvoqchi', pronounce: '[shtu-ka-tur]', icon: 'fa-trowel' },
+        { russian: 'Маляр', uzbek: 'Bo\'yoqchi', pronounce: '[ma-lyar]', icon: 'fa-paint-roller' },
+        { russian: 'Плотник', uzbek: 'Durger', pronounce: '[plot-nik]', icon: 'fa-hammer' },
+        { russian: 'Сварщик', uzbek: 'Payvandchi', pronounce: '[svar-schik]', icon: 'fa-welding' },
+        { russian: 'Электрик', uzbek: 'Elektrchi', pronounce: '[e-lek-trik]', icon: 'fa-bolt' }
+    ];
+
+    const lessons5 = [
+        { title: 'Qurilish kasblari', desc: 'Строитель, Каменщик, Штукатур, Маляр, Плотник, Сварщик, Электрик — qurilishdagi asosiy kasblar.' },
+        { title: 'Kasblar bilan gaplar', desc: '"Я строитель", "Я электрик" kabi iboralarni o\'rganing.' }
+    ];
+
+    const quizData5 = [
+        { question: '"Строитель" qaysi kasb?', options: ['Quruvchi', "G'isht teruvchi", 'Suvoqchi', 'Elektrchi'], correct: 0 },
+        { question: '"Каменщик" qaysi kasb?', options: ['Durger', "G'isht teruvchi", 'Bo\'yoqchi', 'Payvandchi'], correct: 1 },
+        { question: '"Штукатур" qaysi kasb?', options: ['Suvoqchi', 'Quruvchi', 'Elektrchi', 'Bo\'yoqchi'], correct: 0 },
+        { question: '"Маляр" qaysi kasb?', options: ['Quruvchi', "G'isht teruvchi", 'Bo\'yoqchi', 'Payvandchi'], correct: 2 },
+        { question: '"Плотник" qaysi kasb?', options: ['Suvoqchi', 'Durger', 'Quruvchi', 'Elektrchi'], correct: 1 },
+        { question: '"Сварщик" qaysi kasb?', options: ['Payvandchi', 'Durger', 'Bo\'yoqchi', 'Suvoqchi'], correct: 0 },
+        { question: '"Электрик" qaysi kasb?', options: ['Quruvchi', 'Suvoqchi', 'Elektrchi', "G'isht teruvchi"], correct: 2 }
+    ];
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    let state1 = { learnedLetters: new Set(), learnedWords: new Set(), learnedLessons: new Set(), correct: 0, wrong: 0, currentQuiz: 0 };
+    let state2 = { learnedWords: new Set(), learnedLessons: new Set(), dialogueLearned: false, correct: 0, wrong: 0, currentQuiz: 0 };
+    let state3 = { learnedNumbers: new Set(), learnedLessons: new Set(), correct: 0, wrong: 0, currentQuiz: 0 };
+    let state4 = { learnedColors: new Set(), learnedLessons: new Set(), correct: 0, wrong: 0, currentQuiz: 0 };
+    let state5 = { learnedProfessions: new Set(), learnedLessons: new Set(), correct: 0, wrong: 0, currentQuiz: 0 };
+    let totalPoints = 0;
+
+    // ============================================================
+    // COMMON FUNCTIONS
+    // ============================================================
+    function playAudio(text, btn) {
+        if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+            if (btn) { btn.classList.add('playing'); btn.innerHTML = '<i class="fas fa-volume-up"></i>'; }
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ru-RU';
+            utterance.rate = 0.75;
+            utterance.onend = () => { if (btn) { btn.classList.remove('playing'); btn.innerHTML = '<i class="fas fa-play"></i>'; } };
+            utterance.onerror = () => { if (btn) { btn.classList.remove('playing'); btn.innerHTML = '<i class="fas fa-play"></i>'; } };
+            speechSynthesis.speak(utterance);
+        } else { alert('🔊 Audio: ' + text); }
+    }
+
+    function addPoints(points) { totalPoints += points; document.getElementById('totalPoints').textContent = totalPoints; }
+
+    // ============================================================
+    // RENDER FUNCTIONS (1-kun)
+    // ============================================================
+    function renderAlphabet() {
+        const grid = document.getElementById('alphabetGrid');
+        grid.innerHTML = '';
+        alphabet.forEach((item, index) => {
+            const box = document.createElement('div');
+            box.className = 'letter-box' + (state1.learnedLetters.has(index) ? ' learned' : '');
+            box.innerHTML = `<div class="letter">${item.letter}</div><span class="sound">${item.sound}</span><span class="check"><i class="fas fa-check"></i></span>`;
+            box.addEventListener('click', () => {
+                if (!state1.learnedLetters.has(index)) {
+                    state1.learnedLetters.add(index); box.classList.add('learned');
+                    addPoints(5); updateDay1Stats();
+                }
+            });
+            grid.appendChild(box);
+        });
+    }
+
+    function renderWords1() {
+        const grid = document.getElementById('wordsGrid1');
+        grid.innerHTML = '';
+        words1.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'word-card';
+            const isLearned = state1.learnedWords.has(index);
+            card.innerHTML = `
+                <button class="play-btn"><i class="fas fa-play"></i></button>
+                <div class="word-info"><div class="russian">${item.russian}</div><div class="uzbek">${item.uzbek}</div><div class="pronounce">${item.pronounce}</div></div>
+                <span class="status-badge ${isLearned ? 'learned' : ''}">${isLearned ? '✅ o\'rganildi' : '⬜ tinglash'}</span>
+            `;
+            const playBtn = card.querySelector('.play-btn');
+            playBtn.addEventListener('click', (e) => { e.stopPropagation(); playAudio(item.russian, playBtn); });
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.play-btn')) return;
+                if (!state1.learnedWords.has(index)) {
+                    state1.learnedWords.add(index);
+                    const badge = card.querySelector('.status-badge');
+                    badge.className = 'status-badge learned';
+                    badge.innerHTML = '✅ o\'rganildi';
+                    addPoints(10); updateDay1Stats();
+                }
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    function renderLessons1() {
+        const grid = document.getElementById('lessonsGrid1');
+        grid.innerHTML = '';
+        lessons1.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            const isLearned = state1.learnedLessons.has(index);
+            card.innerHTML = `
+                <div class="lesson-number">Dars ${index + 1}</div>
+                <div class="lesson-title"><i class="fas fa-book"></i> ${item.title}</div>
+                <div class="lesson-desc">${item.desc}</div>
+                <div class="lesson-status">
+                    ${isLearned ? `<span class="dot done"></span><span>✅ O\'qildi</span><span class="done-label"><i class="fas fa-check-circle"></i> bajarildi</span>`
+                    : `<span class="dot active"></span><span>📖 O\'qish</span><button class="mark-read-btn" data-index="${index}">✅ O\'qildi</button>`}
+                </div>
+            `;
+            const btn = card.querySelector('.mark-read-btn');
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state1.learnedLessons.add(index);
+                    addPoints(15);
+                    renderLessons1();
+                    updateDay1Stats();
+                });
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    // ============================================================
+    // QUIZ DAY 1
+    // ============================================================
+    function loadQuiz1() {
+        const q = quizData1[state1.currentQuiz];
+        document.getElementById('quizProgress1').textContent = `Savol ${state1.currentQuiz + 1} / ${quizData1.length}`;
+        document.getElementById('quizQuestion1').textContent = q.question;
+        const container = document.getElementById('quizOptions1');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.textContent = opt;
+            div.addEventListener('click', () => handleQuizAnswer1(idx));
+            container.appendChild(div);
+        });
+        document.getElementById('quizFeedback1').className = 'quiz-feedback';
+        document.getElementById('quizFeedback1').textContent = '';
+        document.getElementById('quizNext1').className = 'quiz-next';
+    }
+
+    function handleQuizAnswer1(selected) {
+        const q = quizData1[state1.currentQuiz];
+        const options = document.querySelectorAll('#quizOptions1 .option');
+        options.forEach((opt, idx) => {
+            opt.classList.add('disabled');
+            if (idx === q.correct) opt.classList.add('correct');
+            if (idx === selected && selected !== q.correct) opt.classList.add('wrong');
+        });
+        const feedback = document.getElementById('quizFeedback1');
+        if (selected === q.correct) {
+            feedback.className = 'quiz-feedback show success';
+            feedback.innerHTML = '<i class="fas fa-check-circle"></i> To\'g\'ri! +10 ball';
+            state1.correct++; addPoints(10);
+        } else {
+            feedback.className = 'quiz-feedback show error';
+            feedback.innerHTML = `<i class="fas fa-times-circle"></i> Noto'g'ri. To'g'ri javob: ${q.options[q.correct]}`;
+            state1.wrong++;
+        }
+        document.getElementById('correctCount1').textContent = state1.correct;
+        document.getElementById('wrongCount1').textContent = state1.wrong;
+        if (state1.currentQuiz < quizData1.length - 1) {
+            document.getElementById('quizNext1').className = 'quiz-next show';
+            document.getElementById('quizNext1').textContent = 'Keyingi savol →';
+        } else {
+            document.getElementById('quizNext1').className = 'quiz-next show';
+            document.getElementById('quizNext1').textContent = '🔄 Qayta boshlash';
+        }
+        updateDay1Stats();
+    }
+
+    document.getElementById('quizNext1').addEventListener('click', () => {
+        if (state1.currentQuiz < quizData1.length - 1) { state1.currentQuiz++; loadQuiz1(); }
+        else { state1.currentQuiz = 0; state1.correct = 0; state1.wrong = 0; document.getElementById('correctCount1').textContent = '0'; document.getElementById('wrongCount1').textContent = '0'; loadQuiz1(); }
+    });
+
+    // ============================================================
+    // RENDER DAY 2
+    // ============================================================
+    function renderWords2() {
+        const grid = document.getElementById('wordsGrid2');
+        grid.innerHTML = '';
+        words2.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'word-card';
+            const isLearned = state2.learnedWords.has(index);
+            card.innerHTML = `
+                <button class="play-btn"><i class="fas fa-play"></i></button>
+                <div class="word-info"><div class="russian">${item.russian}</div><div class="uzbek">${item.uzbek}</div><div class="pronounce">${item.pronounce}</div></div>
+                <span class="status-badge ${isLearned ? 'learned' : ''}">${isLearned ? '✅ o\'rganildi' : '⬜ tinglash'}</span>
+            `;
+            const playBtn = card.querySelector('.play-btn');
+            playBtn.addEventListener('click', (e) => { e.stopPropagation(); playAudio(item.russian, playBtn); });
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.play-btn')) return;
+                if (!state2.learnedWords.has(index)) {
+                    state2.learnedWords.add(index);
+                    const badge = card.querySelector('.status-badge');
+                    badge.className = 'status-badge learned';
+                    badge.innerHTML = '✅ o\'rganildi';
+                    addPoints(10); updateDay2Stats();
+                }
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    function renderDialogue() {
+        const box = document.getElementById('dialogueBox');
+        box.innerHTML = '';
+        dialogue.forEach((line) => {
+            const div = document.createElement('div');
+            div.className = 'dialogue-line';
+            div.innerHTML = `
+                <div class="speaker">${line.speaker}<span class="role">${line.role}</span></div>
+                <div class="text"><div class="russian">${line.russian}</div><div class="uzbek">${line.uzbek}</div></div>
+                <button class="play-btn-small"><i class="fas fa-play"></i></button>
+            `;
+            const playBtn = div.querySelector('.play-btn-small');
+            playBtn.addEventListener('click', (e) => { e.stopPropagation(); playAudio(line.russian, playBtn); });
+            box.appendChild(div);
+        });
+        const btn = document.getElementById('dialogueComplete');
+        if (state2.dialogueLearned) {
+            btn.textContent = '✅ Dialog o\'qildi!';
+            btn.className = 'mark-read-btn done';
+        } else {
+            btn.textContent = '✅ Dialog o\'qildi';
+            btn.className = 'mark-read-btn';
+            btn.onclick = () => {
+                if (!state2.dialogueLearned) {
+                    state2.dialogueLearned = true;
+                    addPoints(20);
+                    document.getElementById('dialogueComplete').textContent = '✅ Dialog o\'qildi!';
+                    document.getElementById('dialogueComplete').className = 'mark-read-btn done';
+                    updateDay2Stats();
+                }
+            };
+        }
+    }
+
+    function renderLessons2() {
+        const grid = document.getElementById('lessonsGrid2');
+        grid.innerHTML = '';
+        lessons2.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            const isLearned = state2.learnedLessons.has(index);
+            card.innerHTML = `
+                <div class="lesson-number">Dars ${index + 1}</div>
+                <div class="lesson-title"><i class="fas fa-book"></i> ${item.title}</div>
+                <div class="lesson-desc">${item.desc}</div>
+                <div class="lesson-status">
+                    ${isLearned ? `<span class="dot done"></span><span>✅ O\'qildi</span><span class="done-label"><i class="fas fa-check-circle"></i> bajarildi</span>`
+                    : `<span class="dot active"></span><span>📖 O\'qish</span><button class="mark-read-btn" data-index="${index}">✅ O\'qildi</button>`}
+                </div>
+            `;
+            const btn = card.querySelector('.mark-read-btn');
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state2.learnedLessons.add(index);
+                    addPoints(15);
+                    renderLessons2();
+                    updateDay2Stats();
+                });
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    // ============================================================
+    // QUIZ DAY 2
+    // ============================================================
+    function loadQuiz2() {
+        const q = quizData2[state2.currentQuiz];
+        document.getElementById('quizProgress2').textContent = `Savol ${state2.currentQuiz + 1} / ${quizData2.length}`;
+        document.getElementById('quizQuestion2').textContent = q.question;
+        const container = document.getElementById('quizOptions2');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.textContent = opt;
+            div.addEventListener('click', () => handleQuizAnswer2(idx));
+            container.appendChild(div);
+        });
+        document.getElementById('quizFeedback2').className = 'quiz-feedback';
+        document.getElementById('quizFeedback2').textContent = '';
+        document.getElementById('quizNext2').className = 'quiz-next';
+    }
+
+    function handleQuizAnswer2(selected) {
+        const q = quizData2[state2.currentQuiz];
+        const options = document.querySelectorAll('#quizOptions2 .option');
+        options.forEach((opt, idx) => {
+            opt.classList.add('disabled');
+            if (idx === q.correct) opt.classList.add('correct');
+            if (idx === selected && selected !== q.correct) opt.classList.add('wrong');
+        });
+        const feedback = document.getElementById('quizFeedback2');
+        if (selected === q.correct) {
+            feedback.className = 'quiz-feedback show success';
+            feedback.innerHTML = '<i class="fas fa-check-circle"></i> To\'g\'ri! +10 ball';
+            state2.correct++; addPoints(10);
+        } else {
+            feedback.className = 'quiz-feedback show error';
+            feedback.innerHTML = `<i class="fas fa-times-circle"></i> Noto'g'ri. To'g'ri javob: ${q.options[q.correct]}`;
+            state2.wrong++;
+        }
+        document.getElementById('correctCount2').textContent = state2.correct;
+        document.getElementById('wrongCount2').textContent = state2.wrong;
+        if (state2.currentQuiz < quizData2.length - 1) {
+            document.getElementById('quizNext2').className = 'quiz-next show';
+            document.getElementById('quizNext2').textContent = 'Keyingi savol →';
+        } else {
+            document.getElementById('quizNext2').className = 'quiz-next show';
+            document.getElementById('quizNext2').textContent = '🔄 Qayta boshlash';
+        }
+        updateDay2Stats();
+    }
+
+    document.getElementById('quizNext2').addEventListener('click', () => {
+        if (state2.currentQuiz < quizData2.length - 1) { state2.currentQuiz++; loadQuiz2(); }
+        else { state2.currentQuiz = 0; state2.correct = 0; state2.wrong = 0; document.getElementById('correctCount2').textContent = '0'; document.getElementById('wrongCount2').textContent = '0'; loadQuiz2(); }
+    });
+
+    // ============================================================
+    // RENDER DAY 3
+    // ============================================================
+    function renderNumbers() {
+        const grid = document.getElementById('numbersGrid');
+        grid.innerHTML = '';
+        numbers.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'number-item' + (state3.learnedNumbers.has(index) ? ' learned' : '');
+            div.innerHTML = `
+                <div class="num">${item.num}</div>
+                <div class="russian">${item.russian}</div>
+                <button class="play-btn-small"><i class="fas fa-play"></i></button>
+                <span class="check-num"><i class="fas fa-check"></i></span>
+            `;
+            const playBtn = div.querySelector('.play-btn-small');
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playAudio(item.russian, playBtn);
+            });
+            div.addEventListener('click', (e) => {
+                if (e.target.closest('.play-btn-small')) return;
+                if (!state3.learnedNumbers.has(index)) {
+                    state3.learnedNumbers.add(index);
+                    div.classList.add('learned');
+                    addPoints(5);
+                    updateDay3Stats();
+                }
+            });
+            grid.appendChild(div);
+        });
+    }
+
+    function renderLessons3() {
+        const grid = document.getElementById('lessonsGrid3');
+        grid.innerHTML = '';
+        lessons3.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            const isLearned = state3.learnedLessons.has(index);
+            card.innerHTML = `
+                <div class="lesson-number">Dars ${index + 1}</div>
+                <div class="lesson-title"><i class="fas fa-book"></i> ${item.title}</div>
+                <div class="lesson-desc">${item.desc}</div>
+                <div class="lesson-status">
+                    ${isLearned ? `<span class="dot done"></span><span>✅ O\'qildi</span><span class="done-label"><i class="fas fa-check-circle"></i> bajarildi</span>`
+                    : `<span class="dot active"></span><span>📖 O\'qish</span><button class="mark-read-btn" data-index="${index}">✅ O\'qildi</button>`}
+                </div>
+            `;
+            const btn = card.querySelector('.mark-read-btn');
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state3.learnedLessons.add(index);
+                    addPoints(15);
+                    renderLessons3();
+                    updateDay3Stats();
+                });
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    // ============================================================
+    // QUIZ DAY 3
+    // ============================================================
+    function loadQuiz3() {
+        const q = quizData3[state3.currentQuiz];
+        document.getElementById('quizProgress3').textContent = `Savol ${state3.currentQuiz + 1} / ${quizData3.length}`;
+        document.getElementById('quizQuestion3').textContent = q.question;
+        const container = document.getElementById('quizOptions3');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.textContent = opt;
+            div.addEventListener('click', () => handleQuizAnswer3(idx));
+            container.appendChild(div);
+        });
+        document.getElementById('quizFeedback3').className = 'quiz-feedback';
+        document.getElementById('quizFeedback3').textContent = '';
+        document.getElementById('quizNext3').className = 'quiz-next';
+    }
+
+    function handleQuizAnswer3(selected) {
+        const q = quizData3[state3.currentQuiz];
+        const options = document.querySelectorAll('#quizOptions3 .option');
+        options.forEach((opt, idx) => {
+            opt.classList.add('disabled');
+            if (idx === q.correct) opt.classList.add('correct');
+            if (idx === selected && selected !== q.correct) opt.classList.add('wrong');
+        });
+        const feedback = document.getElementById('quizFeedback3');
+        if (selected === q.correct) {
+            feedback.className = 'quiz-feedback show success';
+            feedback.innerHTML = '<i class="fas fa-check-circle"></i> To\'g\'ri! +10 ball';
+            state3.correct++; addPoints(10);
+        } else {
+            feedback.className = 'quiz-feedback show error';
+            feedback.innerHTML = `<i class="fas fa-times-circle"></i> Noto'g'ri. To'g'ri javob: ${q.options[q.correct]}`;
+            state3.wrong++;
+        }
+        document.getElementById('correctCount3').textContent = state3.correct;
+        document.getElementById('wrongCount3').textContent = state3.wrong;
+        if (state3.currentQuiz < quizData3.length - 1) {
+            document.getElementById('quizNext3').className = 'quiz-next show';
+            document.getElementById('quizNext3').textContent = 'Keyingi savol →';
+        } else {
+            document.getElementById('quizNext3').className = 'quiz-next show';
+            document.getElementById('quizNext3').textContent = '🔄 Qayta boshlash';
+        }
+        updateDay3Stats();
+    }
+
+    document.getElementById('quizNext3').addEventListener('click', () => {
+        if (state3.currentQuiz < quizData3.length - 1) { state3.currentQuiz++; loadQuiz3(); }
+        else { state3.currentQuiz = 0; state3.correct = 0; state3.wrong = 0; document.getElementById('correctCount3').textContent = '0'; document.getElementById('wrongCount3').textContent = '0'; loadQuiz3(); }
+    });
+
+    // ============================================================
+    // RENDER DAY 4 - COLORS
+    // ============================================================
+    function renderColors() {
+        const grid = document.getElementById('colorsGrid');
+        grid.innerHTML = '';
+        colors.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'color-card' + (state4.learnedColors.has(index) ? ' learned' : '');
+            
+            const borderStyle = item.hex === '#ecf0f1' ? 'border-color: #bdc3c7;' : '';
+            
+            card.innerHTML = `
+                <div class="color-box" style="background-color: ${item.hex}; ${borderStyle}"></div>
+                <div class="color-info">
+                    <div class="russian">${item.russian}</div>
+                    <div class="uzbek">${item.uzbek}</div>
+                    <div class="pronounce">${item.pronounce}</div>
+                </div>
+                <div class="right-section">
+                    <button class="play-btn"><i class="fas fa-play"></i></button>
+                    <span class="status-badge ${state4.learnedColors.has(index) ? 'learned' : ''}">
+                        ${state4.learnedColors.has(index) ? '✅ o\'rganildi' : '⬜ tinglash'}
+                    </span>
+                </div>
+                <span class="check-color"><i class="fas fa-check"></i></span>
+            `;
+
+            const playBtn = card.querySelector('.play-btn');
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playAudio(item.russian, playBtn);
+            });
+
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.play-btn')) return;
+                if (!state4.learnedColors.has(index)) {
+                    state4.learnedColors.add(index);
+                    card.classList.add('learned');
+                    const badge = card.querySelector('.status-badge');
+                    badge.className = 'status-badge learned';
+                    badge.innerHTML = '✅ o\'rganildi';
+                    addPoints(10);
+                    updateDay4Stats();
+                }
+            });
+
+            grid.appendChild(card);
+        });
+    }
+
+    function renderLessons4() {
+        const grid = document.getElementById('lessonsGrid4');
+        grid.innerHTML = '';
+        lessons4.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            const isLearned = state4.learnedLessons.has(index);
+            card.innerHTML = `
+                <div class="lesson-number">Dars ${index + 1}</div>
+                <div class="lesson-title"><i class="fas fa-book"></i> ${item.title}</div>
+                <div class="lesson-desc">${item.desc}</div>
+                <div class="lesson-status">
+                    ${isLearned ? `<span class="dot done"></span><span>✅ O\'qildi</span><span class="done-label"><i class="fas fa-check-circle"></i> bajarildi</span>`
+                    : `<span class="dot active"></span><span>📖 O\'qish</span><button class="mark-read-btn" data-index="${index}">✅ O\'qildi</button>`}
+                </div>
+            `;
+            const btn = card.querySelector('.mark-read-btn');
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state4.learnedLessons.add(index);
+                    addPoints(15);
+                    renderLessons4();
+                    updateDay4Stats();
+                });
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    // ============================================================
+    // QUIZ DAY 4
+    // ============================================================
+    function loadQuiz4() {
+        const q = quizData4[state4.currentQuiz];
+        document.getElementById('quizProgress4').textContent = `Savol ${state4.currentQuiz + 1} / ${quizData4.length}`;
+        document.getElementById('quizQuestion4').textContent = q.question;
+        const container = document.getElementById('quizOptions4');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.textContent = opt;
+            div.addEventListener('click', () => handleQuizAnswer4(idx));
+            container.appendChild(div);
+        });
+        document.getElementById('quizFeedback4').className = 'quiz-feedback';
+        document.getElementById('quizFeedback4').textContent = '';
+        document.getElementById('quizNext4').className = 'quiz-next';
+    }
+
+    function handleQuizAnswer4(selected) {
+        const q = quizData4[state4.currentQuiz];
+        const options = document.querySelectorAll('#quizOptions4 .option');
+        options.forEach((opt, idx) => {
+            opt.classList.add('disabled');
+            if (idx === q.correct) opt.classList.add('correct');
+            if (idx === selected && selected !== q.correct) opt.classList.add('wrong');
+        });
+        const feedback = document.getElementById('quizFeedback4');
+        if (selected === q.correct) {
+            feedback.className = 'quiz-feedback show success';
+            feedback.innerHTML = '<i class="fas fa-check-circle"></i> To\'g\'ri! +10 ball';
+            state4.correct++; addPoints(10);
+        } else {
+            feedback.className = 'quiz-feedback show error';
+            feedback.innerHTML = `<i class="fas fa-times-circle"></i> Noto'g'ri. To'g'ri javob: ${q.options[q.correct]}`;
+            state4.wrong++;
+        }
+        document.getElementById('correctCount4').textContent = state4.correct;
+        document.getElementById('wrongCount4').textContent = state4.wrong;
+        if (state4.currentQuiz < quizData4.length - 1) {
+            document.getElementById('quizNext4').className = 'quiz-next show';
+            document.getElementById('quizNext4').textContent = 'Keyingi savol →';
+        } else {
+            document.getElementById('quizNext4').className = 'quiz-next show';
+            document.getElementById('quizNext4').textContent = '🔄 Qayta boshlash';
+        }
+        updateDay4Stats();
+    }
+
+    document.getElementById('quizNext4').addEventListener('click', () => {
+        if (state4.currentQuiz < quizData4.length - 1) { state4.currentQuiz++; loadQuiz4(); }
+        else { state4.currentQuiz = 0; state4.correct = 0; state4.wrong = 0; document.getElementById('correctCount4').textContent = '0'; document.getElementById('wrongCount4').textContent = '0'; loadQuiz4(); }
+    });
+
+    // ============================================================
+    // RENDER DAY 5 - PROFESSIONS
+    // ============================================================
+    function renderProfessions() {
+        const grid = document.getElementById('professionsGrid');
+        grid.innerHTML = '';
+        professions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'profession-card' + (state5.learnedProfessions.has(index) ? ' learned' : '');
+            
+            card.innerHTML = `
+                <div class="profession-icon"><i class="fas ${item.icon}"></i></div>
+                <div class="profession-info">
+                    <div class="russian">${item.russian}</div>
+                    <div class="uzbek">${item.uzbek}</div>
+                    <div class="pronounce">${item.pronounce}</div>
+                </div>
+                <div class="right-section">
+                    <button class="play-btn"><i class="fas fa-play"></i></button>
+                    <span class="status-badge ${state5.learnedProfessions.has(index) ? 'learned' : ''}">
+                        ${state5.learnedProfessions.has(index) ? '✅ o\'rganildi' : '⬜ tinglash'}
+                    </span>
+                </div>
+                <span class="check-prof"><i class="fas fa-check"></i></span>
+            `;
+
+            const playBtn = card.querySelector('.play-btn');
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playAudio(item.russian, playBtn);
+            });
+
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.play-btn')) return;
+                if (!state5.learnedProfessions.has(index)) {
+                    state5.learnedProfessions.add(index);
+                    card.classList.add('learned');
+                    const badge = card.querySelector('.status-badge');
+                    badge.className = 'status-badge learned';
+                    badge.innerHTML = '✅ o\'rganildi';
+                    addPoints(10);
+                    updateDay5Stats();
+                }
+            });
+
+            grid.appendChild(card);
+        });
+    }
+
+    function renderLessons5() {
+        const grid = document.getElementById('lessonsGrid5');
+        grid.innerHTML = '';
+        lessons5.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            const isLearned = state5.learnedLessons.has(index);
+            card.innerHTML = `
+                <div class="lesson-number">Dars ${index + 1}</div>
+                <div class="lesson-title"><i class="fas fa-book"></i> ${item.title}</div>
+                <div class="lesson-desc">${item.desc}</div>
+                <div class="lesson-status">
+                    ${isLearned ? `<span class="dot done"></span><span>✅ O\'qildi</span><span class="done-label"><i class="fas fa-check-circle"></i> bajarildi</span>`
+                    : `<span class="dot active"></span><span>📖 O\'qish</span><button class="mark-read-btn" data-index="${index}">✅ O\'qildi</button>`}
+                </div>
+            `;
+            const btn = card.querySelector('.mark-read-btn');
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state5.learnedLessons.add(index);
+                    addPoints(15);
+                    renderLessons5();
+                    updateDay5Stats();
+                });
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    // ============================================================
+    // QUIZ DAY 5
+    // ============================================================
+    function loadQuiz5() {
+        const q = quizData5[state5.currentQuiz];
+        document.getElementById('quizProgress5').textContent = `Savol ${state5.currentQuiz + 1} / ${quizData5.length}`;
+        document.getElementById('quizQuestion5').textContent = q.question;
+        const container = document.getElementById('quizOptions5');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.textContent = opt;
+            div.addEventListener('click', () => handleQuizAnswer5(idx));
+            container.appendChild(div);
+        });
+        document.getElementById('quizFeedback5').className = 'quiz-feedback';
+        document.getElementById('quizFeedback5').textContent = '';
+        document.getElementById('quizNext5').className = 'quiz-next';
+    }
+
+    function handleQuizAnswer5(selected) {
+        const q = quizData5[state5.currentQuiz];
+        const options = document.querySelectorAll('#quizOptions5 .option');
+        options.forEach((opt, idx) => {
+            opt.classList.add('disabled');
+            if (idx === q.correct) opt.classList.add('correct');
+            if (idx === selected && selected !== q.correct) opt.classList.add('wrong');
+        });
+        const feedback = document.getElementById('quizFeedback5');
+        if (selected === q.correct) {
+            feedback.className = 'quiz-feedback show success';
+            feedback.innerHTML = '<i class="fas fa-check-circle"></i> To\'g\'ri! +10 ball';
+            state5.correct++; addPoints(10);
+        } else {
+            feedback.className = 'quiz-feedback show error';
+            feedback.innerHTML = `<i class="fas fa-times-circle"></i> Noto'g'ri. To'g'ri javob: ${q.options[q.correct]}`;
+            state5.wrong++;
+        }
+        document.getElementById('correctCount5').textContent = state5.correct;
+        document.getElementById('wrongCount5').textContent = state5.wrong;
+        if (state5.currentQuiz < quizData5.length - 1) {
+            document.getElementById('quizNext5').className = 'quiz-next show';
+            document.getElementById('quizNext5').textContent = 'Keyingi savol →';
+        } else {
+            document.getElementById('quizNext5').className = 'quiz-next show';
+            document.getElementById('quizNext5').textContent = '🔄 Qayta boshlash';
+        }
+        updateDay5Stats();
+    }
+
+    document.getElementById('quizNext5').addEventListener('click', () => {
+        if (state5.currentQuiz < quizData5.length - 1) { state5.currentQuiz++; loadQuiz5(); }
+        else { state5.currentQuiz = 0; state5.correct = 0; state5.wrong = 0; document.getElementById('correctCount5').textContent = '0'; document.getElementById('wrongCount5').textContent = '0'; loadQuiz5(); }
+    });
+
+    // ============================================================
+    // UPDATE STATS
+    // ============================================================
+    function updateDay1Stats() {
+        const total = alphabet.length + words1.length + lessons1.length;
+        const learned = state1.learnedLetters.size + state1.learnedWords.size + state1.learnedLessons.size;
+        const percent = Math.round((learned / total) * 100);
+        document.getElementById('letterCount').textContent = `${state1.learnedLetters.size}/${alphabet.length}`;
+        document.getElementById('wordCount1').textContent = `${state1.learnedWords.size}/${words1.length}`;
+        document.getElementById('lessonCount1').textContent = `${state1.learnedLessons.size}/${lessons1.length}`;
+        document.getElementById('progressFill1').style.width = percent + '%';
+        document.getElementById('progressPercent1').textContent = percent + '%';
+        document.getElementById('lessonBadge1').textContent = `${state1.learnedLessons.size} / ${lessons1.length}`;
+        document.getElementById('tab1Status').textContent = percent + '%';
+        if (percent === 100) document.getElementById('tab1Status').classList.add('done');
+    }
+
+    function updateDay2Stats() {
+        const total = words2.length + 1 + lessons2.length;
+        const learned = state2.learnedWords.size + (state2.dialogueLearned ? 1 : 0) + state2.learnedLessons.size;
+        const percent = Math.round((learned / total) * 100);
+        document.getElementById('wordCount2').textContent = `${state2.learnedWords.size}/${words2.length}`;
+        document.getElementById('dialogueCount').textContent = `${state2.dialogueLearned ? 1 : 0}/1`;
+        document.getElementById('lessonCount2').textContent = `${state2.learnedLessons.size}/${lessons2.length}`;
+        document.getElementById('progressFill2').style.width = percent + '%';
+        document.getElementById('progressPercent2').textContent = percent + '%';
+        document.getElementById('lessonBadge2').textContent = `${state2.learnedLessons.size} / ${lessons2.length}`;
+        document.getElementById('tab2Status').textContent = percent + '%';
+        if (percent === 100) document.getElementById('tab2Status').classList.add('done');
+    }
+
+    function updateDay3Stats() {
+        const total = numbers.length + lessons3.length;
+        const learned = state3.learnedNumbers.size + state3.learnedLessons.size;
+        const percent = Math.round((learned / total) * 100);
+        document.getElementById('numberCount').textContent = `${state3.learnedNumbers.size}/${numbers.length}`;
+        document.getElementById('lessonCount3').textContent = `${state3.learnedLessons.size}/${lessons3.length}`;
+        document.getElementById('progressFill3').style.width = percent + '%';
+        document.getElementById('progressPercent3').textContent = percent + '%';
+        document.getElementById('lessonBadge3').textContent = `${state3.learnedLessons.size} / ${lessons3.length}`;
+        document.getElementById('tab3Status').textContent = percent + '%';
+        if (percent === 100) document.getElementById('tab3Status').classList.add('done');
+    }
+
+    function updateDay4Stats() {
+        const total = colors.length + lessons4.length;
+        const learned = state4.learnedColors.size + state4.learnedLessons.size;
+        const percent = Math.round((learned / total) * 100);
+        document.getElementById('colorCount').textContent = `${state4.learnedColors.size}/${colors.length}`;
+        document.getElementById('lessonCount4').textContent = `${state4.learnedLessons.size}/${lessons4.length}`;
+        document.getElementById('progressFill4').style.width = percent + '%';
+        document.getElementById('progressPercent4').textContent = percent + '%';
+        document.getElementById('lessonBadge4').textContent = `${state4.learnedLessons.size} / ${lessons4.length}`;
+        document.getElementById('tab4Status').textContent = percent + '%';
+        if (percent === 100) document.getElementById('tab4Status').classList.add('done');
+    }
+
+    function updateDay5Stats() {
+        const total = professions.length + lessons5.length;
+        const learned = state5.learnedProfessions.size + state5.learnedLessons.size;
+        const percent = Math.round((learned / total) * 100);
+        document.getElementById('professionCount').textContent = `${state5.learnedProfessions.size}/${professions.length}`;
+        document.getElementById('lessonCount5').textContent = `${state5.learnedLessons.size}/${lessons5.length}`;
+        document.getElementById('progressFill5').style.width = percent + '%';
+        document.getElementById('progressPercent5').textContent = percent + '%';
+        document.getElementById('lessonBadge5').textContent = `${state5.learnedLessons.size} / ${lessons5.length}`;
+        document.getElementById('tab5Status').textContent = percent + '%';
+        if (percent === 100) document.getElementById('tab5Status').classList.add('done');
+    }
+
+    // ============================================================
+    // SWITCH DAY
+    // ============================================================
+    function switchDay(day) {
+        document.querySelectorAll('.day-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-tabs .tab').forEach(el => el.classList.remove('active'));
+        if (day === 1) {
+            document.getElementById('day1Content').classList.add('active');
+            document.querySelector('.nav-tabs .tab[data-day="1"]').classList.add('active');
+            document.getElementById('dayBadge').innerHTML = '<i class="fas fa-sun"></i> 1-kun';
+        } else if (day === 2) {
+            document.getElementById('day2Content').classList.add('active');
+            document.querySelector('.nav-tabs .tab[data-day="2"]').classList.add('active');
+            document.getElementById('dayBadge').innerHTML = '<i class="fas fa-sun"></i> 2-kun';
+        } else if (day === 3) {
+            document.getElementById('day3Content').classList.add('active');
+            document.querySelector('.nav-tabs .tab[data-day="3"]').classList.add('active');
+            document.getElementById('dayBadge').innerHTML = '<i class="fas fa-sun"></i> 3-kun';
+        } else if (day === 4) {
+            document.getElementById('day4Content').classList.add('active');
+            document.querySelector('.nav-tabs .tab[data-day="4"]').classList.add('active');
+            document.getElementById('dayBadge').innerHTML = '<i class="fas fa-sun"></i> 4-kun';
+        } else {
+            document.getElementById('day5Content').classList.add('active');
+            document.querySelector('.nav-tabs .tab[data-day="5"]').classList.add('active');
+            document.getElementById('dayBadge').innerHTML = '<i class="fas fa-sun"></i> 5-kun';
+        }
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    renderAlphabet();
+    renderWords1();
+    renderLessons1();
+    loadQuiz1();
+    updateDay1Stats();
+
+    renderWords2();
+    renderDialogue();
+    renderLessons2();
+    loadQuiz2();
+    updateDay2Stats();
+
+    renderNumbers();
+    renderLessons3();
+    loadQuiz3();
+    updateDay3Stats();
+
+    renderColors();
+    renderLessons4();
+    loadQuiz4();
+    updateDay4Stats();
+
+    renderProfessions();
+    renderLessons5();
+    loadQuiz5();
+    updateDay5Stats();
+
+    console.log('📚 1-5 kunlar: Rus alifbosi, Tanishuv, Sonlar, Ranglar va Kasblar');
+    console.log('🔊 So\'zlarni tinglash uchun audio tugmasini bosing.');
+</script>
+
+</body>
+</html>

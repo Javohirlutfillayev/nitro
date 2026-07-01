@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELBEK ACADEMY - Pullik Kurslar & Dashboard</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- AOS Animation Library CSS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+/* DIZAYNLARNI BIR-BIRIGA TO'LIQ MOSLASHTIRISH UCHUN CSS O'ZGARUVCHILARI */
+:root[data-theme="dark"] {
+    --bg-main: #0f172a;
+    --bg-header: rgba(15, 23, 42, 0.8);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --input-bg: rgba(30, 41, 59, 0.5);
+    --footer-bg: #020617;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --primary: #6b46ff;
+    --secondary: #4f46e5;
+    --accent: #00f2fe;
+}
+
+:root[data-theme="light"] {
+    --bg-main: #f8fafc;
+    --bg-header: rgba(255, 255, 255, 0.8);
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(0, 0, 0, 0.05);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --footer-bg: #0f172a;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --primary: #6b46ff;
+    --secondary: #4f46e5;
+    --accent: #4f46e5;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body{
+    background: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background: var(--bg-header);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow: 0 5px 20px var(--shadow-color);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-box{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:24px;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(79,70,229,.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); box-shadow: 0 10px 30px rgba(107,70,255,.5); }
+    100% { transform: scale(1); }
+}
+
+.logo h2{
+    font-size:28px;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav{
+    display:flex;
+    align-items: center;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color: var(--text-secondary);
+    font-weight:600;
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: .3s;
+}
+
+nav a:hover{
+    color: var(--accent);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* THEME TOGGLE BUTTON */
+.theme-switch {
+    background: none;
+    border: 2px solid var(--card-border);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-switch:hover {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border-color: transparent;
+    transform: scale(1.05);
+}
+
+/* CONTAINER & INTERACTIVE SECTIONS */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 40px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px var(--shadow-color);
+}
+
+/* DASHBOARD & INTERACTIVE BUTTONS */
+button {
+    padding: 12px 24px;
+    margin: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    cursor: pointer;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(79,70,229,.3);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(107,70,255,.4);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* MAIN SECTIONS */
+.section{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:60px;
+    font-weight:800;
+    position: relative;
+}
+
+.title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* KREATIV KARTALAR GLOBAL */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.card{
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 15px 35px var(--shadow-color);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    border-color: rgba(107, 70, 255, 0.4);
+    box-shadow: 0 20px 40px rgba(107,70,255,0.15);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card h3{
+    color: var(--text-primary);
+    margin-bottom:12px;
+    font-size: 22px;
+}
+
+.card-content p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.price{
+    font-size:24px;
+    font-weight:800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin:15px 0;
+}
+
+.btn{
+    width: 100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    color:white;
+    font-weight: 600;
+    cursor:pointer;
+    transition: .3s;
+}
+
+/* CONTACT BOX */
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding:40px;
+    border-radius:24px;
+    box-shadow:0 15px 35px var(--shadow-color);
+}
+
+.contact-box form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-box input,
+.contact-box textarea{
+    padding:16px;
+    background: var(--input-bg);
+    border:1px solid var(--card-border);
+    border-radius:12px;
+    font-size:16px;
+    color: var(--text-primary);
+    outline:none;
+    transition: .3s;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus{
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(107,70,255,0.2);
+}
+
+/* FLOATING TELEGRAM BUTTON */
+.telegram-btn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background: linear-gradient(135deg, #229ED9, #1d74a3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:28px;
+    text-decoration:none;
+    box-shadow:0 10px 25px rgba(34,158,217,.4);
+    z-index:999;
+    transition: all 0.3s ease;
+}
+
+.telegram-btn:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 15px 30px rgba(34,158,217,.6);
+}
+
+/* MODAL WINDOW SYSTEM */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    backdrop-filter: blur(8px);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal-content{
+    background: var(--bg-main);
+    border: 1px solid var(--card-border);
+    padding:40px;
+    border-radius:24px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.modal-content h3{
+    margin-bottom:15px;
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+}
+
+.close{
+    margin-top:20px;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow: 0 5px 15px rgba(239,68,68,0.3);
+}
+
+/* QUIZ/EXAM STYLES */
+#quiz {
+    text-align: left;
+    margin: 25px 0;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+#quiz p {
+    font-weight: 600;
+    margin-top: 15px;
+    color: var(--text-primary);
+}
+
+#quiz label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    margin: 5px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#quiz label:hover {
+    background: rgba(107,70,255,0.1);
+    border-color: var(--primary);
+}
+
+/* FOOTER */
+footer{
+    background: var(--footer-bg);
+    color: var(--text-secondary);
+    text-align:center;
+    padding:50px 20px;
+    border-top: 1px solid var(--card-border);
+}
+
+footer h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+footer p {
+    line-height: 1.6;
+}
+
+@media(max-width:768px){
+    nav{
+        display:none;
+    }
+    .title {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<div class="logo-box"><a href="index.html" style="text-decoration: none; color: #e0e7ff;">N</a></div>
+<h2>NITRO Academy</h2>
+</div>
+
+<nav>
+<a href="Elbek_academy.html">Bepul Kurslar</a>
+<a href="pullik-kurslaar.html">Pullik Kurslar</a>
+<a href="About.html">About us</a>
+<a href="#contact">Aloqa</a>
+<button class="theme-switch" id="theme-toggle" aria-label="Rejimni o'zgartirish">🌙</button>
+</nav>
+</header>
+
+<!-- DASHBOARD INTEGRATION (SOURCE 3 MIGRATION) -->
+<div class="container" data-aos="fade-up">
+  <h1>NITRO ACADEMY INTERACTIVE</h1>
+  <br>
+  
+  <div id="dashboard">
+    <h2>O'quvchi profili (Dashboard)</h2>
+    <p>Kurs materiallari va yakuniy sertifikat imtihoni topshirish bo'limi.</p>
+    <br>
+    <button onclick="startCourse()">Linguistika Kursini Boshlash 📘</button>
+    <button onclick="startExam()">Til Yakuniy Imtihon (20 talik) 📝</button>
+    <br><br>
+    <p id="progress" style="font-weight: 600; color: var(--accent);">Progress: 0%</p>
+  </div>
+
+  <!-- LESSON -->
+  <div id="lesson" class="hidden">
+    <h2>HTML 1-Dars</h2>
+    <br>
+    <p style="color: var(--text-secondary);">Til o'rganish</p>
+    <br>
+    <button onclick="completeLesson()">Darsni yakunlash ✅</button>
+  </div>
+
+  <!-- EXAM -->
+  <div id="exam" class="hidden">
+    <h2>Til Imtihoni (20 Savol)</h2>
+    <div id="quiz"></div>
+    <button onclick="submitExam()">Natijani tekshirish 🏁</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hidden">
+    <h2>Imtihon Natijasi</h2>
+    <br>
+    <p id="score" style="font-size: 20px; font-weight: 700;"></p>
+    <br>
+    <button onclick="restart()">Dashboardga qaytish ↩️</button>
+  </div>
+</div>
+
+<!-- PAID COURSES SECTION -->
+<section id="paid" class="section">
+<h2 class="title" data-aos="fade-up">Pullik Kurslar</h2>
+
+<div class="cards">
+
+<div class="card" data-aos="zoom-in" data-aos-delay="50">
+<img src="https://picsum.photos/500/300?5" alt="Frontend">
+<div class="card-content">
+<h3>Ispan tili</h3>
+<p>👨‍🎓 245 ta o'quvchi</p>
+<p>Grammatika, eshitish, yozish, gapirish</p>
+<div class="price">xxx xxx so'm</div>
+<button class="btn">Kursga yozilish</button>
+</div>
+</div>
+
+<div class="card" data-aos="zoom-in" data-aos-delay="100">
+<img src="https://picsum.photos/500/300?6" alt="Backend">
+<div class="card-content">
+<h3>Fransuz tili</h3>
+<p>👨‍🎓 180 ta o'quvchi</p>
+<p>Grammatika, eshitish, yozish, gapirish</p>
+<div class="price">xxx xxx so'm</div>
+<button class="btn">Kursga yozilish</button>
+</div>
+</div>
+
+
+<div class="card" data-aos="zoom-in" data-aos-delay="350">
+<img src="https://picsum.photos/500/300?11" alt="Flutter">
+<div class="card-content">
+<h3>Flutter Mobile</h3>
+<p>👨‍🎓 170 ta o'quvchi</p>
+<p>Grammatika, eshitish, yozish, gapirish</p>
+<div class="price">xxx xxx so'm</div>
+<button class="btn">Kursga yozilish</button>
+</div>
+</div>
+
+<div class="card" data-aos="zoom-in" data-aos-delay="400">
+<img src="https://picsum.photos/500/300?12" alt="Cisco">
+<div class="card-content">
+<h3>Cisco CCNA</h3>
+<p>👨‍🎓 95 ta o'quvchi</p>
+<p>Grammatika, eshitish, yozish, gapirish</p>
+<div class="price">xxx xxx so'm</div>
+<button class="btn">Kursga yozilish</button>
+</div>
+</div>
+
+<div class="card" data-aos="zoom-in" data-aos-delay="450">
+<img src="https://picsum.photos/500/300?13" alt="TOPIK">
+<div class="card-content">
+<h3>Koreys Tili TOPIK</h3>
+<p>👨‍🎓 400 ta o'quvchi</p>
+<p>TOPIK I va TOPIK II tayyorlov.</p>
+<div class="price">xxx xxx so'm</div>
+<button class="btn">Kursga yozilish</button>
+</div>
+</div>
+
+<div class="card" data-aos="zoom-in" data-aos-delay="500">
+<img src="https://picsum.photos/500/300?14" alt="Universities">
+<div class="card-content">
+<h3>Italian tili</h3>
+<p>👨‍🎓 70 ta o'quvchi</p>
+<p>Grammatika, eshitish, yozish, gapirish</p>
+<div class="price">xxx xxx so'm</div>
+<button class="btn">Kursga yozilish</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="section">
+<h2 class="title" data-aos="fade-up">Biz bilan bog'laning</h2>
+
+<div class="contact-box" data-aos="zoom-in">
+<form id="contactForm">
+<input type="text" placeholder="Ismingiz" required>
+<input type="email" placeholder="Email manzilingiz" required>
+<input type="tel" placeholder="Telefon raqamingiz" required>
+<textarea rows="5" placeholder="Xabaringiz"></textarea>
+<button type="submit" class="btn">Yuborish ✉️</button>
+</form>
+</div>
+</section>
+
+<footer>
+<h3>NITRO ACADEMY</h3>
+<p>Linguistika • 20+ tillar • Sertifikat mocklar • Amaliyot • </p>
+<br>
+<p>📍 Online Education Platform</p>
+<p>📞 +998 90 123 45 67</p>
+<p>📧 info@Nitrostudy@gmail.com</p>
+<br>
+<p>© 2026 NITRO ACADEMY. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<!-- FLOATING TELEGRAM -->
+<a href="https://t.me/" class="telegram-btn">✈</a>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal" id="courseModal">
+<div class="modal-content">
+<h3>Kursga yozilish</h3>
+<br>
+<p>Kursga muvaffaqiyatli arizangizni rasmiylashtirish yoki batafsil ma'lumot olish uchun adminstrator bilan bog'laning.</p>
+<br>
+<button class="close" onclick="closeModal()">Yopish</button>
+</div>
+</div>
+
+<!-- SCRIPTS INTEGRATION -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// AOS Kutubxonasini ishga tushirish
+AOS.init({
+    once: false,
+    mirror: true
+});
+
+// DAY / NIGHT REJIM TIZIMI
+const themeToggle = document.getElementById('theme-toggle');
+const rootElement = document.documentElement;
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+rootElement.setAttribute('data-theme', savedTheme);
+themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = rootElement.getAttribute('data-theme');
+    let newTheme = 'dark';
+    
+    if (currentTheme === 'dark') {
+        newTheme = 'light';
+        themeToggle.textContent = '☀️';
+    } else {
+        newTheme = 'dark';
+        themeToggle.textContent = '🌙';
+    }
+    
+    rootElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+});
+
+// MODAL WINDOW SYSTEM LOGIC
+const buttons = document.querySelectorAll(".card button");
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.getElementById("courseModal").style.display = "flex";
+    });
+});
+
+function closeModal() {
+    document.getElementById("courseModal").style.display = "none";
+}
+
+window.onclick = function(e) {
+    const modal = document.getElementById("courseModal");
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+}
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz.");
+    this.reset();
+});
+
+// INTERACTIVE DASHBOARD SYSTEM (SOURCE 3 LOGIC)
+let progress = 0;
+let score = 0;
+
+function show(id) {
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("lesson").classList.add("hidden");
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startCourse() {
+  show("lesson");
+}
+
+function completeLesson() {
+  progress = 50;
+  document.getElementById("progress").innerText = "Progress: " + progress + "%";
+  alert("Dars muvaffaqiyatli yakunlandi!");
+  show("dashboard");
+}
+
+function startExam() {
+  show("exam");
+  loadQuiz();
+}
+
+let questions = [
+  {q:"HTML nima?", a:["Dasturlash tili","Markup language","Database","OS"], c:1},
+  {q:"<h1> nima?", a:["Paragraf","Sarlavha","Link","Image"], c:1},
+  {q:"HTML kengaytmasi?", a:[".html",".css",".js",".php"], c:0},
+  {q:"Link tag?", a:["<a>","<p>","<div>","<img>"], c:0},
+  {q:"Image tag?", a:["<img>","<a>","<p>","<h1>"], c:0},
+  {q:"Paragraph tag?", a:["<p>","<h1>","<a>","<img>"], c:0},
+  {q:"Title qayerda yoziladi?", a:["head","body","footer","div"], c:0},
+  {q:"Br tag nima qiladi?", a:["line break","bold","italic","image"], c:0},
+  {q:"HTML asosiy strukturasi?", a:["html head body","css js html","sql php","none"], c:0},
+  {q:"Form tag?", a:["<form>","<div>","<p>","<img>"], c:0},
+  {q:"Button tag?", a:["<button>","<input>","<div>","<a>"], c:0},
+  {q:"List tag?", a:["<ul>","<p>","<h1>","<img>"], c:0},
+  {q:"Table tag?", a:["<table>","<div>","<p>","<h1>"], c:0},
+  {q:"Head tag nima?", a:["metadata","text","image","video"], c:0},
+  {q:"Body nima?", a:["content","style","script","link"], c:0},
+  {q:"HTML kim yaratgan?", a:["Tim Berners-Lee","Elon Musk","Bill Gates","Steve Jobs"], c:0},
+  {q:"Link open qiluvchi attribute?", a:["href","src","alt","id"], c:0},
+  {q:"Input tag?", a:["<input>","<form>","<div>","<p>"], c:0},
+  {q:"Bold tag?", a:["<b>","<i>","<u>","<p>"], c:0},
+  {q:"Italic tag?", a:["<i>","<b>","<p>","<h1>"], c:0},
+];
+
+function loadQuiz() {
+  let html = "";
+  questions.forEach((q, i) => {
+    html += `<p>${i+1}. ${q.q}</p>`;
+    q.a.forEach((ans, j) => {
+      html += `
+        <label>
+          <input type="radio" name="q${i}" value="${j}">
+          ${ans}
+        </label>
+      `;
+    });
+  });
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function submitExam() {
+  score = 0;
+  questions.forEach((q, i) => {
+    let selected = document.querySelector(`input[name=q${i}]:checked`);
+    if (selected && parseInt(selected.value) === q.c) {
+      score++;
+    }
+  });
+
+  let percent = (score / questions.length) * 100;
+  document.getElementById("score").innerText = `Sizning natijangiz: ${score}/20 (${percent}%)`;
+  
+  show("result");
+
+  if (percent >= 70) {
+    document.getElementById("score").innerText += "\n🎉 PASS! Muvaffaqiyatli o'tdingiz, Sertifikat berildi.";
+    progress = 100;
+    document.getElementById("progress").innerText = "Progress: " + progress + "%";
+  } else {
+    document.getElementById("score").innerText += "\n❌ FAIL! Afsuski yetarli ball to'plolmadingiz. Qayta urining.";
+  }
+}
+
+function restart() {
+  show("dashboard");
+}
+</script>
+</body>
+</html>

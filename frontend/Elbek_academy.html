@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELBEK ACADEMY</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* DAY / NIGHT TUNGI REJIM CSS O'ZGARUVCHILARI */
+:root[data-theme="dark"] {
+    --bg-main: #0f172a;
+    --bg-header: rgba(15, 23, 42, 0.82);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --input-bg: rgba(30, 41, 59, 0.5);
+    --footer-bg: #020617;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --primary: #6b46ff;
+    --secondary: #4f46e5;
+    --accent: #00f2fe;
+}
+
+:root[data-theme="light"] {
+    --bg-main: #f5f5f7;
+    --bg-header: rgba(255, 255, 255, 0.85);
+    --text-primary: #222222;
+    --text-secondary: #555555;
+    --card-bg: #ffffff;
+    --card-border: rgba(0, 0, 0, 0.06);
+    --input-bg: #ffffff;
+    --footer-bg: #111827;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --primary: #6b46ff;
+    --secondary: #4f46e5;
+    --accent: #4f46e5;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body{
+    background: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background: var(--bg-header);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow: 0 5px 20px var(--shadow-color);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-box{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:24px;
+    font-weight:700;
+    box-shadow: 0 5px 15px rgba(79,70,229,.3);
+}
+
+.logo h2{
+    color: var(--secondary);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+nav{
+    display:flex;
+    align-items: center;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color: var(--text-primary);
+    font-weight:600;
+    padding: 5px 0;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* TUNGI REJIM TUGMASI */
+.theme-switch {
+    background: none;
+    border: 2px solid var(--card-border);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-switch:hover {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-color: transparent;
+    transform: scale(1.05);
+}
+
+/* SECTIONS */
+.section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    color: var(--secondary);
+    font-size:42px;
+    margin-bottom:50px;
+    font-weight: 800;
+}
+
+/* CARDS TIZIMI */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.card{
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color: rgba(107, 70, 255, 0.3);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    color: var(--secondary);
+    margin-bottom:10px;
+    font-size: 22px;
+}
+
+.card-content p {
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color: var(--secondary);
+    margin:10px 0;
+}
+
+.free{
+    color:#22c55e !important;
+}
+
+.btn{
+    width: 100%;
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    cursor:pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* CONTACT BOX STYLE */
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding:35px;
+    border-radius:20px;
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.contact-box form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.contact-box input,
+.contact-box textarea{
+    padding:15px;
+    background: var(--input-bg);
+    border:1px solid var(--card-border);
+    border-radius:12px;
+    font-size:16px;
+    color: var(--text-primary);
+    outline:none;
+    transition: 0.3s;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus{
+    border-color: var(--primary);
+}
+
+/* FLOATING TELEGRAM BUTTON */
+.telegram-btn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#229ED9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:28px;
+    text-decoration:none;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    z-index:999;
+    transition: 0.3s;
+}
+
+.telegram-btn:hover {
+    transform: scale(1.1);
+}
+
+/* MODAL WINDOW SYSTEM */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    backdrop-filter: blur(5px);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal-content{
+    background: var(--bg-main);
+    border: 1px solid var(--card-border);
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h3{
+    margin-bottom:15px;
+    color: var(--secondary);
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+}
+
+.close{
+    margin-top:15px;
+    background: #ef4444;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    background: var(--footer-bg);
+    color: var(--text-secondary);
+    text-align:center;
+    padding:35px;
+    border-top: 1px solid var(--card-border);
+}
+
+footer h3 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+@media(max-width:768px){
+    nav{
+        display:none;
+    }
+    .title {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<div class="logo-box"><a href="index.html" style="text-decoration: none; color: #e0e7ff;">N</a></div>
+<h2>NITRO Academy</h2>
+</div>
+
+<nav>
+<a href="Elbek_academy.html">Bepul Kurslar</a>
+<a href="pullik-kurslaar.html">Pullik Kurslar</a>
+<a href="About.html">About us</a>
+<a href="#contact">Aloqa</a>
+<button class="theme-switch" id="theme-toggle" aria-label="Rejimni o'zgartirish">🌙</button>
+</nav>
+</header>
+
+<section id="free" class="section">
+<h2 class="title">Bepul Kurslar</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://picsum.photos/500/300?1" alt="Linguistika asoslari">
+<div class="card-content">
+<h3>Linguistika asoslari</h3>
+<p>👨‍🎓 520 ta o'quvchi</p>
+<p>Linguistika asoslari — bu tilning tuzilishi, fonetikasi, grammatikasi va semantikasi haqidagi bilimlarni oshirish uchun mo'ljallangan kurs.</p>
+<div class="price free">BEPUL</div>
+<a href="start_curse.html">
+    <button class="btn">Kursga yozilish</button>
+</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/500/300?2" alt="Python">
+<div class="card-content">
+<h3>Yo'naltirilga til kurslari</h3>
+<p>👨‍🎓 430 ta o'quvchi</p>
+<p>Yo'nalishga muvofiqlashtirilgan tillar kursi.</p>
+<div class="price free">BEPUL</div> <br><br><br>
+<a href="start_curse.html">
+    <button class="btn">Kursga yozilish</button>
+</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/500/300?3" alt="IT Foundation">
+<div class="card-content">
+<h3>Multilinguistika</h3>
+<p>👨‍🎓 350 ta o'quvchi</p>
+<p>Multilinguistika — bu turli tillar orasida kommunikatsiya qilish va ularning tuzilishi, fonetikasi, grammatikasi va semantikasi haqidagi bilimlarni oshirish uchun mo'ljallangan kurs.</p>
+<div class="price free">BEPUL</div>
+<a href="start_curse.html">
+    <button class="btn">Kursga yozilish</button>
+</a>
+</div>
+</div>
+
+
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="contact" class="section">
+<h2 class="title">Biz bilan bog'laning</h2>
+
+<div class="contact-box">
+<form id="contactForm">
+<input type="text" placeholder="Ismingiz" required>
+<input type="email" placeholder="Email manzilingiz" required>
+<input type="tel" placeholder="Telefon raqamingiz" required>
+<textarea rows="5" placeholder="Xabaringiz"></textarea>
+<button type="submit" class="btn">Yuborish ✉️</button>
+</form>
+</div>
+</section>
+
+<footer>
+<h3>NITRO ACADEMY</h3>
+<p>🎓 Online Ta'lim Platformasi</p>
+<br>
+<p>📍 Online Education Platform</p>
+<p>📞 +998 90 123 45 67</p>
+<p>📧 info@nicroacademy.uz</p>
+<br>
+<p>© 2026 NITRO ACADEMY. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<!-- REGISTRATION MODAL WINDOW -->
+<div class="modal" id="courseModal">
+<div class="modal-content">
+<h3>Kursga yozilish</h3>
+<br>
+<p>Kurs materiallaridan to'liq foydalanish va sertifikat olish tizimiga ulanish uchun "start_curse.html" sahifasiga o'ting yoki administrator bilan bog'laning.</p>
+<br>
+<button class="close" onclick="closeModal()">Yopish</button>
+</div>
+</div>
+
+<!-- FLOATING TELEGRAM BUTTON -->
+<a href="https://t.me/" class="telegram-btn">✈</a>
+
+<script>
+// DAY / NIGHT REJIM TIZIMI (LOCALSTORAGE BILAN INTEGRATSIYA)
+const themeToggle = document.getElementById('theme-toggle');
+const rootElement = document.documentElement;
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+rootElement.setAttribute('data-theme', savedTheme);
+themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = rootElement.getAttribute('data-theme');
+    let newTheme = 'dark';
+    
+    if (currentTheme === 'dark') {
+        newTheme = 'light';
+        themeToggle.textContent = '☀️';
+    } else {
+        newTheme = 'dark';
+        themeToggle.textContent = '🌙';
+    }
+    
+    rootElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+});
+
+// MODAL WINDOW FUNKSIYALARI
+function closeModal(){
+    document.getElementById("courseModal").style.display = "none";
+}
+
+window.onclick = function(e){
+    const modal = document.getElementById("courseModal");
+    if(e.target === modal){
+        modal.style.display = "none";
+    }
+}
+
+// ALOQA FORMASI VA TASDIQLASH
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz.");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
+```[cite: 5]
